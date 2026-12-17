@@ -4,38 +4,38 @@
     {
       "id": "local-organizer",
       "name": "本地曲库整理规划器",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "纯本地、零联网的曲库整理意图规划插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），仅生成整理方案与风险提示，绝不触碰物理音频文件。",
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.0/local-organizer-0.2.0.tar.gz",
-      "sha256": "5ef48877b8dc04369dafcf07d5bc7f4637cdd2bcea8c5f5aa10628be2b9a9644",
-      "size": 8251
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/local-organizer-0.2.1.tar.gz",
+      "sha256": "80bba07e35463c868c1c8e81acba182ca0cca4186e9c3a64cc5aa3dc4b1292c6",
+      "size": 8252
     },
     {
       "id": "musicbrainz-metadata",
       "name": "MusicBrainz 元数据与封面补全",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "基于 MusicBrainz API v2 与 Cover Art Archive 开放接口的合规元数据及封面候选查询插件（零商业流媒体源、零商业歌词抓取、零直接写库）。",
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.0/musicbrainz-metadata-0.2.0.tar.gz",
-      "sha256": "49da72bb7e727dbea179395090d8948c917b1070a0acc11ac25c5947822343dd",
-      "size": 9385
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/musicbrainz-metadata-0.2.1.tar.gz",
+      "sha256": "61b3030405da412c4a9b6312c381e513583bf422639df7a6e28b4ad38cc832a9",
+      "size": 9387
     },
     {
       "id": "webhook-notify",
       "name": "Webhook / RelayHub 事件通知",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "合规事件通知插件，支持通用 JSON Webhook 与 RelayHub 入站载荷，内置干跑测试模式、严格 SSRF 防护与零凭据日志脱敏。",
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.0/webhook-notify-0.2.0.tar.gz",
-      "sha256": "b39f2403ae77902a00680769cebbf45b7934ee1fc886faba18defd623269968c",
-      "size": 7751
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/webhook-notify-0.2.1.tar.gz",
+      "sha256": "21e2c1a091ec301d75548b7be74e1357faedd5016deb50bf4bc1ee30c3b1cbad",
+      "size": 7753
     }
   ]
 }

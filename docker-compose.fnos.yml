@@ -1,9 +1,10 @@
-# Yuki 飞牛 fnOS / NAS 零环境变量极简部署模板（默认非 root 10001:10001）
-# 准备数据目录：mkdir -p /vol1/1000/docker/yuki/data && chown -R 10001:10001 /vol1/1000/docker/yuki && chmod 0700 /vol1/1000/docker/yuki/data
+# Yuki 飞牛 fnOS / NAS 零环境变量极简部署模板
+# 权限说明：入口默认自动修复 /data 属主与 0700 权限并降权至 10001:10001 零特权运行，无需手工 chown（且绝不触碰 /music、/mv）；
+# 仅在显式非 root 运行（如 K8s runAsNonRoot / UID 10001）或设 YUKI_AUTO_CHOWN=false 时需提前预赋权。
 # 完整飞牛兼容规范（FN-01 ~ FN-05）与收藏/歌单断链防护说明请查阅 README.md
 services:
   yuki:
-    image: ghcr.io/ydddj/yuki:0.2.0
+    image: ghcr.io/ydddj/yuki:0.2.1
     container_name: yuki
     restart: unless-stopped
     security_opt:
