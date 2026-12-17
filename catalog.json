@@ -2,40 +2,64 @@
   "schema_version": 1,
   "plugins": [
     {
+      "id": "ai-recommend",
+      "name": "AI 曲库推荐与歌单生成",
+      "version": "0.3.0",
+      "description": "纯基于用户本地曲库的合规 AI 推荐与歌单生成插件，支持 OpenAI 兼容接口（含本机 Ollama/vLLM）与纯本地确定性规则推荐兜底，零密钥泄漏且严守文件所有权单点。",
+      "capabilities": [
+        "ui"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/ai-recommend-0.3.0.tar.gz",
+      "sha256": "ae802b60b76d9699b9669f5796ea62da9ed1a8daf4b741558c0277f3d7980e4f",
+      "size": 18575
+    },
+    {
+      "id": "cast-dlna",
+      "name": "DLNA / UPnP 局域网投屏",
+      "version": "0.3.0",
+      "description": "合规局域网 DLNA / UPnP AVTransport 音频投屏插件，借助 Yuki Core 短时效签名流向局域网音箱、电视与功放推送本地无损音频，零主凭据暴露。",
+      "capabilities": [
+        "ui"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/cast-dlna-0.3.0.tar.gz",
+      "sha256": "a8536df71e00e9729531b51f2da3a11eb7b22f46e053e4b2edf94b2f115f1024",
+      "size": 19908
+    },
+    {
       "id": "local-organizer",
       "name": "本地曲库整理规划器",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "纯本地、零联网的曲库整理意图规划插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），仅生成整理方案与风险提示，绝不触碰物理音频文件。",
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/local-organizer-0.2.1.tar.gz",
-      "sha256": "80bba07e35463c868c1c8e81acba182ca0cca4186e9c3a64cc5aa3dc4b1292c6",
-      "size": 8252
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/local-organizer-0.3.0.tar.gz",
+      "sha256": "d5958a56fa0e40f60a2241889c1b255d2cd0cd1ce4630e22092938fbea1610ff",
+      "size": 8251
     },
     {
       "id": "musicbrainz-metadata",
       "name": "MusicBrainz 元数据与封面补全",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "基于 MusicBrainz API v2 与 Cover Art Archive 开放接口的合规元数据及封面候选查询插件（零商业流媒体源、零商业歌词抓取、零直接写库）。",
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/musicbrainz-metadata-0.2.1.tar.gz",
-      "sha256": "61b3030405da412c4a9b6312c381e513583bf422639df7a6e28b4ad38cc832a9",
-      "size": 9387
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/musicbrainz-metadata-0.3.0.tar.gz",
+      "sha256": "eccd57c097b3c0cf2d8299d6f96c21f415c1189f978f5bde221c437c0d6f52d6",
+      "size": 9390
     },
     {
       "id": "webhook-notify",
       "name": "Webhook / RelayHub 事件通知",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "合规事件通知插件，支持通用 JSON Webhook 与 RelayHub 入站载荷，内置干跑测试模式、严格 SSRF 防护与零凭据日志脱敏。",
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.2.1/webhook-notify-0.2.1.tar.gz",
-      "sha256": "21e2c1a091ec301d75548b7be74e1357faedd5016deb50bf4bc1ee30c3b1cbad",
-      "size": 7753
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/webhook-notify-0.3.0.tar.gz",
+      "sha256": "26b401fd13af7543af5fa0d791aaa6a097211ccec8f6c2553d04f183ad1ab9b8",
+      "size": 7751
     }
   ]
 }
