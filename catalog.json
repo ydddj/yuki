@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "local-organizer",
+      "name": "Yuki Local Organizer",
+      "version": "0.1.0",
+      "description": "Pure local, zero-network organization intent planner aligned with Yuki fnOS (trim.music v1.1.19) compatibility invariants (FN-01..FN-05). Never touches physical library files.",
+      "capabilities": [
+        "organize"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/local-organizer-0.1.0.tar.gz",
+      "sha256": "c00694bc7e907b2a0f08c3f4daed8e60ca404f127c630eae12a212d4a72c3116",
+      "size": 7761
+    },
+    {
+      "id": "musicbrainz-metadata",
+      "name": "MusicBrainz & Cover Art Archive Metadata",
+      "version": "0.1.0",
+      "description": "Compliant open-API metadata and cover art candidate lookup via MusicBrainz API v2 and Cover Art Archive (no commercial streaming sources, no commercial lyrics scraping, zero direct library writes).",
+      "capabilities": [
+        "metadata"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/musicbrainz-metadata-0.1.0.tar.gz",
+      "sha256": "008aa90089fb3799d4c37993fb8ca648b926babb0945016b59259c0d0f75ccc2",
+      "size": 8889
+    },
+    {
+      "id": "webhook-notify",
+      "name": "Yuki Webhook & RelayHub Notifier",
+      "version": "0.1.0",
+      "description": "Compliant event notification plugin supporting generic JSON webhooks and RelayHub inbound payloads with dry-run mode, strict SSRF protection, and zero credential logging.",
+      "capabilities": [
+        "notify"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/webhook-notify-0.1.0.tar.gz",
+      "sha256": "bedf3aa3d754530b7198017e7c1904dc603f34adaec56ceed67884f97e0b032a",
+      "size": 7253
+    }
+  ]
+}

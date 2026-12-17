@@ -1,0 +1,57 @@
+# Yuki 飞牛 fnOS / NAS 适配部署模板（非 root 10001:10001）
+# 镜像版本：0.1.0
+#
+# 【部署前目录与权限准备】
+# 1. 创建独立数据、暂存与回收站目录（务必位于 /music 之外，防止被飞牛音乐误扫）：
+#      mkdir -p /vol1/1000/docker/yuki/data \
+#               /vol1/1000/docker/yuki/staging \
+#               /vol1/1000/docker/yuki/trash
+#      chown -R 10001:10001 /vol1/1000/docker/yuki
+#      chmod 0700 /vol1/1000/docker/yuki/data
+# 2. 确认音乐库与 MV 目录允许 UID/GID 10001 读取（如需整理落盘/原位换轨则需具备写权限）。
+#
+# 【飞牛音乐 trim.music 兼容注意事项（严格遵循 FN-01 ~ FN-05）】
+# - FN-01 临时文件后缀陷阱：所有下载/打标/重封装中间文件必须位于库外 /staging，同盘原子替换中间名
+#   严禁以音频扩展名结尾（统一使用 .part 后缀），最终 rename 原子生效；旧文件归档至库外 /trash/<job_id>/。
+# - FN-02 MP3 ID3v2 硬上限：内嵌单张封面强制 <= 2 MiB、ID3v2 总大小 <= 8 MiB（远低于飞牛 16 MB 跳过红线）。
+# - FN-03 本地专辑归组四元组：整张专辑统一 ALBUM、ALBUMARTIST 与 DATE；合辑/OST 统一写 ALBUMARTIST = Various Artists，
+#   防止因字段不一致导致单张专辑碎裂。
+# - FN-04 收藏/歌单断链风险提示：正式曲库已入库曲目默认同路径原位更新（保持稳定身份并复用飞牛曲目关联）；
+#   跨路径移动或跨后缀洗版会导致飞牛音乐收藏与歌单断链，执行前务必确认。
+# - FN-05 多歌手分隔与逗号防误拆：FLAC/Vorbis 写入多值同名 ARTIST 框（保留艺名内部逗号）；
+#   MP3/M4A 优先使用 "; " 分隔并清洗异常 "|" 字符。
+# - 独立 MV 目录：MV 建议挂载至独立 /mv 目录，避免与 /music 音频目录混放。
+
+services:
+  yuki:
+    image: ghcr.io/ydddj/yuki:0.1.0
+    container_name: yuki
+    restart: unless-stopped
+    user: "10001:10001"
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "7986:7986"
+    environment:
+      - YUKI_BIND=0.0.0.0:7986
+      - YUKI_DATA_DIR=/data
+      - YUKI_DB_PATH=/data/yuki.db
+      - YUKI_MUSIC_ROOT=/music
+      - YUKI_STAGING_DIR=/staging
+      - YUKI_TRASH_DIR=/trash
+      - YUKI_MV_ROOT=/mv
+      - YUKI_ALLOW_PRIVATE_OUTBOUND=false
+      # 局域网 HTTP 访问保持 false；挂载 HTTPS 反向代理后改为 true
+      - YUKI_COOKIE_SECURE=false
+      - RUST_LOG=info
+    volumes:
+      # 核心数据库与密钥（0700 权限，切勿放入共享媒体目录）
+      - /vol1/1000/docker/yuki/data:/data
+      # 标签写入暂存区（必须与 /music 隔离，避免飞牛音乐扫到半成品）
+      - /vol1/1000/docker/yuki/staging:/staging
+      # 换轨/整理旧文件回收站（必须与 /music 隔离）
+      - /vol1/1000/docker/yuki/trash:/trash
+      # 本地音乐库（只读试跑阶段可先追加 :ro，确认后改为读写以启用整理落盘）
+      - /vol1/1000/Music:/music
+      # 独立本地 MV 目录（可选）
+      - /vol1/1000/MV:/mv

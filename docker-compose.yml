@@ -1,0 +1,38 @@
+# Yuki 通用 Docker Compose 部署模板（非 root 10001:10001）
+# 镜像版本：0.1.0
+services:
+  yuki:
+    image: ghcr.io/ydddj/yuki:0.1.0
+    container_name: yuki
+    restart: unless-stopped
+    user: "10001:10001"
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "7986:7986"
+    environment:
+      - YUKI_BIND=0.0.0.0:7986
+      - YUKI_DATA_DIR=/data
+      - YUKI_DB_PATH=/data/yuki.db
+      - YUKI_MUSIC_ROOT=/music
+      - YUKI_STAGING_DIR=/staging
+      - YUKI_TRASH_DIR=/trash
+      - YUKI_MV_ROOT=/mv
+      # 如通过 HTTPS 反向代理访问，建议设为 true
+      # - YUKI_COOKIE_SECURE=true
+      # 默认禁止插件访问私网/回环地址以防 SSRF；仅在内网自建 Webhook 时按需评估开启
+      # - YUKI_ALLOW_PRIVATE_OUTBOUND=false
+      # 推荐通过 Docker Secret (/run/secrets/yuki_admin_token) 或 YUKI_ADMIN_TOKEN_FILE 注入管理令牌，切勿明文提交
+      # - YUKI_ADMIN_TOKEN_FILE=/run/secrets/yuki_admin_token
+    volumes:
+      - yuki-data:/data
+      - yuki-staging:/staging
+      - yuki-trash:/trash
+      # 就绪后解除下方注释，挂载你的本地音乐库与独立 MV 目录：
+      # - /path/to/music:/music
+      # - /path/to/mv:/mv
+
+volumes:
+  yuki-data:
+  yuki-staging:
+  yuki-trash:

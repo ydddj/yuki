@@ -1,0 +1,8 @@
+00401f95b43b254bfa87dad72dee4d34bff8bb4f33a3ec0149e22c931ca0b0b6  IMAGE_DIGESTS.txt
+8d90e0013bf0f050bfaac42afddc528f4ca1927f10d0d18e196ce84338d1ee5f  catalog.json
+800940de7346d7d1daf5c5bab0c9391758994d4075f20e3ff2ad0eb2079cf409  docker-compose.fnos.yml
+10afd0166b9971bdaa4bccee7b3aeaec80fa2d390fb3020f6dc4978026141b5a  docker-compose.yml
+c00694bc7e907b2a0f08c3f4daed8e60ca404f127c630eae12a212d4a72c3116  local-organizer-0.1.0.tar.gz
+008aa90089fb3799d4c37993fb8ca648b926babb0945016b59259c0d0f75ccc2  musicbrainz-metadata-0.1.0.tar.gz
+bedf3aa3d754530b7198017e7c1904dc603f34adaec56ceed67884f97e0b032a  webhook-notify-0.1.0.tar.gz
+141102a11c2256927ce87212ef3dc87be0254b5836ce05687f658ef44b0fc1c6  yuki-dist-v0.1.0.tar.gz
