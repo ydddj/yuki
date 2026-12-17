@@ -6,14 +6,15 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.3.3`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.3.3`（非 root `10001:10001`）
+> 当前发行版本：**`v0.4.0`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.4.0`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
 
 ---
 
 ## 核心定位与能力
 
-- **纯本地音乐库管理工具**：面向用户合法持有的本地曲库，提供增量扫描、四层稳定身份模型（`recording` / `release` / `file_asset` / `variant`）、原子整理落盘、原位换轨/洗版（保留稳定曲目身份、旧文件自动归档回收站）、重复曲目防误杀扫描与音质优先归并、曲库健康与飞牛兼容体检、简繁标签规范化、受鉴权音频 Range 试听及本地 MV 归档播放。
+- **纯本地音乐库管理工具**：面向用户合法持有的本地曲库，提供增量扫描、四层稳定身份模型（`recording` / `release` / `file_asset` / `variant`）、原子整理落盘、原位换轨/洗版（保留稳定曲目身份、旧文件自动归档回收站）、重复曲目防误杀扫描与音质优先归并、曲库健康与飞牛兼容体检、简繁标签规范化、队列播放与本地歌词联动及本地 MV 归档播放。
+- **多用户隔离与 OpenSubsonic 协议**：支持管理员创建只读普通用户（收藏/评分/播放记录/个人与公共歌单严格按 `(user_id, recording_id)` 隔离），并在 `/rest/*` 提供 OpenSubsonic / Subsonic 协议接入（兼容音流 / Symfonium / Feishin / Amperfy），每用户使用独立 AEAD 加密存储的专用应用密码，绝不降级主登录 Argon2id 哈希。
 - **多端与飞牛音乐兼容**：支持在独立暂存区写入标签后原子替换落盘，严格遵循飞牛 `trim.music` 标签、封面体积、多艺术家分隔符、外置 `.lrc` 与收藏/歌单防断链兼容规范（`FN-01 ~ FN-05`）。
 - **进程外零密钥插件宿主**：插件以独立子进程运行，受最小权限 Scope 与出站网络防 SSRF 边界约束；核心整理引擎独占曲库物理文件写权限，插件仅提交候选与意图。
 
@@ -85,7 +86,7 @@ Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换
 推荐结合 `IMAGE_DIGESTS.txt` 中的不可变镜像摘要（`sha256:...`）执行验签：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki:v0.3.3" \
+cosign verify "ghcr.io/ydddj/yuki:v0.4.0" \
   --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 ```
@@ -100,7 +101,7 @@ cosign verify "ghcr.io/ydddj/yuki@<sha256:...>" \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.3.3.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.4.0.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -114,7 +115,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.3.3.tar.gz`，亦可进入解压后的 `yuki-dist-v0.3.3/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.4.0.tar.gz`，亦可进入解压后的 `yuki-dist-v0.4.0/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
