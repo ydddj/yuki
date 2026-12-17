@@ -6,26 +6,29 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.1.1`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.1.1`（非 root `10001:10001`）
+> 当前发行版本：**`v0.2.0`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.2.0`（非 root `10001:10001`）
 
 ---
 
 ## 核心定位与能力
 
-- **纯本地音乐库管理工具**：面向用户合法持有的本地曲库，提供增量扫描、四层稳定身份模型（`recording` / `release` / `file_asset` / `variant`）、原子整理落盘、原位换轨/洗版（保留稳定曲目身份、旧文件自动归档回收站）及本地 MV 归档播放。
-- **多端与飞牛音乐兼容**：支持在独立暂存区写入标签后原子替换落盘，遵循飞牛 `trim.music` 标签、封面体积、多艺术家分隔符与外置 `.lrc` 兼容规范。
+- **纯本地音乐库管理工具**：面向用户合法持有的本地曲库，提供增量扫描、四层稳定身份模型（`recording` / `release` / `file_asset` / `variant`）、原子整理落盘、原位换轨/洗版（保留稳定曲目身份、旧文件自动归档回收站）、重复曲目防误杀扫描与音质优先归并、曲库健康与飞牛兼容体检、简繁标签规范化、受鉴权音频 Range 试听及本地 MV 归档播放。
+- **多端与飞牛音乐兼容**：支持在独立暂存区写入标签后原子替换落盘，严格遵循飞牛 `trim.music` 标签、封面体积、多艺术家分隔符、外置 `.lrc` 与收藏/歌单防断链兼容规范（`FN-01 ~ FN-05`）。
 - **进程外零密钥插件宿主**：插件以独立子进程运行，受最小权限 Scope 与出站网络防 SSRF 边界约束；核心整理引擎独占曲库物理文件写权限，插件仅提交候选与意图。
 
 ---
 
-## 快速开始（Docker Compose）
+## 快速开始（零环境变量极简 Docker Compose）
+
+镜像内置默认 `USER 10001:10001` 与默认路径配置（数据库 `/data/yuki.db`、暂存区 `/data/staging`、回收站 `/data/trash`、曲库 `/music`、独立 MV `/mv`），**开箱即用，无需手写冗长 `environment`**。
 
 ### 1. 通用部署
 
-下载本仓库根目录的 `docker-compose.yml`，按需解除 `/music` 与 `/mv` 挂载注释后启动：
+下载本仓库根目录的 `docker-compose.yml`，先建好数据目录并按需解除 `/music`、`/mv` 挂载注释后启动：
 
 ```bash
+mkdir -p ./data && chown -R 10001:10001 ./data && chmod 0700 ./data
 docker compose up -d
 ```
 
@@ -33,17 +36,30 @@ docker compose up -d
 
 ### 2. 飞牛 fnOS / NAS 部署
 
-使用 `docker-compose.fnos.yml`（先准备宿主机目录并赋予非 root `10001:10001` 权限，确保 `staging` 与 `trash` 位于音乐库目录之外）：
+使用 `docker-compose.fnos.yml`，仅需提前准备 1 个独立数据目录并赋予非 root `10001:10001` 与 `0700` 权限（`staging` 与 `trash` 默认自动创建在 `/data/staging` 与 `/data/trash` 内，天然与 `/music` 隔离；旧版显式挂载 `/staging` 或 `/trash` 仍 100% 向后兼容）：
 
 ```bash
-mkdir -p /vol1/1000/docker/yuki/data \
-         /vol1/1000/docker/yuki/staging \
-         /vol1/1000/docker/yuki/trash
+mkdir -p /vol1/1000/docker/yuki/data
 chown -R 10001:10001 /vol1/1000/docker/yuki
 chmod 0700 /vol1/1000/docker/yuki/data
 
 docker compose -f docker-compose.fnos.yml up -d
 ```
+
+> 确认音乐库 `/vol1/1000/Music` 与可选 MV 目录 `/vol1/1000/MV` 允许 UID/GID `10001` 读取（如需整理落盘、原位标签修复或洗版换轨，则需具备写权限；只读试跑阶段可先挂载 `:ro`）。如通过 HTTPS 反向代理访问，可按需添加环境变量 `YUKI_COOKIE_SECURE=true`。
+
+---
+
+## 飞牛音乐（`trim.music`）兼容规范（`FN-01 ~ FN-05`）
+
+Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换轨均严格执行以下 5 条飞牛兼容契约：
+
+- **FN-01 临时文件后缀陷阱**：所有下载、打标与重封装中间文件严格位于曲库外的暂存区（默认 `/data/staging`），同盘原子替换中间名严禁以音频扩展名结尾（统一使用 `.part` 后缀），最终 `rename` 原子生效；旧文件与重复归并归档文件统一移入库外回收站（默认 `/data/trash/<job_id>/` 或 `/data/trash/dedupe-<id>/`），避免被飞牛音乐误扫半成品。
+- **FN-02 MP3 ID3v2 硬上限**：内嵌单张封面强制 `<= 2 MiB`、ID3v2 总标签大小 `<= 8 MiB`（远低于飞牛 `16 MB` 跳过红线）；针对历史超限 MP3，「曲库维护 → 健康体检」支持一键将超限内嵌封面安全导出为同目录外置 `cover.jpg`/`cover.png`（绝不覆写已有外置图）并原位重封装剥离超限内嵌图。
+- **FN-03 本地专辑归组四元组**：整张专辑统一 `ALBUM`、`ALBUMARTIST` 与 `DATE`/`YEAR`；合辑/OST 统一写 `ALBUMARTIST = Various Artists`，防止因字段缺失或不一致导致单张专辑在飞牛音乐中碎裂。
+- **FN-04 收藏/歌单断链风险防护**：正式曲库已入库曲目默认同路径原位更新（保持稳定 `recording_id` 与物理路径零变动，100% 保护飞牛音乐收藏与歌单关联）；**跨路径移动文件或跨后缀洗版会导致飞牛音乐收藏与歌单断链**，默认关闭须由管理员显式确认。
+- **FN-05 多歌手分隔与逗号防误拆**：FLAC/Vorbis 写入多值同名 ARTIST 框（完整保留艺名内部逗号，如 `Tyler, the Creator`）；MP3/M4A 优先使用 `"; "` 分隔并自动清洗异常 `"|"` 字符。
+- **独立 MV 目录与空目录清理**：MV 建议挂载至独立 `/mv` 目录避免与 `/music` 混放；整理或重复归并开启可选「清理空目录（`prune_empty`）」时，仅在全部物理文件移出后逐级清理曲库内真正为空的父目录，契合飞牛防幽灵行约定。
 
 ---
 
@@ -66,7 +82,7 @@ docker compose -f docker-compose.fnos.yml up -d
 推荐结合 `IMAGE_DIGESTS.txt` 中的不可变镜像摘要（`sha256:...`）执行验签：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki:v0.1.1" \
+cosign verify "ghcr.io/ydddj/yuki:v0.2.0" \
   --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 ```
@@ -81,7 +97,7 @@ cosign verify "ghcr.io/ydddj/yuki@<sha256:...>" \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、3 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.1.1.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、3 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.2.0.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -95,7 +111,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.1.1.tar.gz`，亦可进入解压后的 `yuki-dist-v0.1.1/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.2.0.tar.gz`，亦可进入解压后的 `yuki-dist-v0.2.0/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
