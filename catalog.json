@@ -3,39 +3,39 @@
   "plugins": [
     {
       "id": "local-organizer",
-      "name": "Yuki Local Organizer",
-      "version": "0.1.0",
-      "description": "Pure local, zero-network organization intent planner aligned with Yuki fnOS (trim.music v1.1.19) compatibility invariants (FN-01..FN-05). Never touches physical library files.",
+      "name": "本地曲库整理规划器",
+      "version": "0.1.1",
+      "description": "纯本地、零联网的曲库整理意图规划插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），仅生成整理方案与风险提示，绝不触碰物理音频文件。",
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/local-organizer-0.1.0.tar.gz",
-      "sha256": "c00694bc7e907b2a0f08c3f4daed8e60ca404f127c630eae12a212d4a72c3116",
-      "size": 7761
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.1/local-organizer-0.1.1.tar.gz",
+      "sha256": "8225b749cf26edde7c4a50206f965a7132fd68b9c35f5655c822db2dacbbe5d8",
+      "size": 8249
     },
     {
       "id": "musicbrainz-metadata",
-      "name": "MusicBrainz & Cover Art Archive Metadata",
-      "version": "0.1.0",
-      "description": "Compliant open-API metadata and cover art candidate lookup via MusicBrainz API v2 and Cover Art Archive (no commercial streaming sources, no commercial lyrics scraping, zero direct library writes).",
+      "name": "MusicBrainz 元数据与封面补全",
+      "version": "0.1.1",
+      "description": "基于 MusicBrainz API v2 与 Cover Art Archive 开放接口的合规元数据及封面候选查询插件（零商业流媒体源、零商业歌词抓取、零直接写库）。",
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/musicbrainz-metadata-0.1.0.tar.gz",
-      "sha256": "008aa90089fb3799d4c37993fb8ca648b926babb0945016b59259c0d0f75ccc2",
-      "size": 8889
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.1/musicbrainz-metadata-0.1.1.tar.gz",
+      "sha256": "69f996c9b6926135e91d64a285c2c263019cb02e7e33386f0478bd65632b50d3",
+      "size": 9386
     },
     {
       "id": "webhook-notify",
-      "name": "Yuki Webhook & RelayHub Notifier",
-      "version": "0.1.0",
-      "description": "Compliant event notification plugin supporting generic JSON webhooks and RelayHub inbound payloads with dry-run mode, strict SSRF protection, and zero credential logging.",
+      "name": "Webhook / RelayHub 事件通知",
+      "version": "0.1.1",
+      "description": "合规事件通知插件，支持通用 JSON Webhook 与 RelayHub 入站载荷，内置干跑测试模式、严格 SSRF 防护与零凭据日志脱敏。",
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.0/webhook-notify-0.1.0.tar.gz",
-      "sha256": "bedf3aa3d754530b7198017e7c1904dc603f34adaec56ceed67884f97e0b032a",
-      "size": 7253
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.1.1/webhook-notify-0.1.1.tar.gz",
+      "sha256": "a109ef441d784bb62ba4a34c023ce5c63477563c81f227c832b7d38974d3ee7d",
+      "size": 7751
     }
   ]
 }

@@ -1,5 +1,5 @@
 # Yuki 飞牛 fnOS / NAS 适配部署模板（非 root 10001:10001）
-# 镜像版本：0.1.0
+# 镜像版本：0.1.1
 #
 # 【部署前目录与权限准备】
 # 1. 创建独立数据、暂存与回收站目录（务必位于 /music 之外，防止被飞牛音乐误扫）：
@@ -24,7 +24,7 @@
 
 services:
   yuki:
-    image: ghcr.io/ydddj/yuki:0.1.0
+    image: ghcr.io/ydddj/yuki:0.1.1
     container_name: yuki
     restart: unless-stopped
     user: "10001:10001"

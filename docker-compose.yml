@@ -1,8 +1,8 @@
 # Yuki 通用 Docker Compose 部署模板（非 root 10001:10001）
-# 镜像版本：0.1.0
+# 镜像版本：0.1.1
 services:
   yuki:
-    image: ghcr.io/ydddj/yuki:0.1.0
+    image: ghcr.io/ydddj/yuki:0.1.1
     container_name: yuki
     restart: unless-stopped
     user: "10001:10001"

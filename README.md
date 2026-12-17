@@ -1,9 +1,13 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Yuki Logo" width="84" height="84" />
+</p>
+
 # Yuki
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.1.0`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.1.0`（非 root `10001:10001`）
+> 当前发行版本：**`v0.1.1`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.1.1`（非 root `10001:10001`）
 
 ---
 
@@ -25,7 +29,7 @@
 docker compose up -d
 ```
 
-服务默认监听 `7986` 端口，启动后访问 `http://<宿主机IP>:7986/`（首次访问会自动引导初始化管理会话）。
+服务默认监听 `7986` 端口，启动后访问 `http://<宿主机IP>:7986/`。首次初始化时会在容器启动日志中一次性打印随机生成的初始管理员账号与密码，请登录后尽快在「安全与凭据」中修改；如遗忘密码可执行 `docker exec yuki yuki-server reset-password` 应急重置。
 
 ### 2. 飞牛 fnOS / NAS 部署
 
@@ -62,7 +66,7 @@ docker compose -f docker-compose.fnos.yml up -d
 推荐结合 `IMAGE_DIGESTS.txt` 中的不可变镜像摘要（`sha256:...`）执行验签：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki:v0.1.0" \
+cosign verify "ghcr.io/ydddj/yuki:v0.1.1" \
   --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 ```
@@ -77,7 +81,7 @@ cosign verify "ghcr.io/ydddj/yuki@<sha256:...>" \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、3 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.1.0.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、3 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.1.1.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -91,7 +95,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.1.0.tar.gz`，亦可进入解压后的 `yuki-dist-v0.1.0/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.1.1.tar.gz`，亦可进入解压后的 `yuki-dist-v0.1.1/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
