@@ -9,7 +9,7 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/ai-recommend-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/ai-recommend-0.3.0.tar.gz",
       "sha256": "ae802b60b76d9699b9669f5796ea62da9ed1a8daf4b741558c0277f3d7980e4f",
       "size": 18575
     },
@@ -21,7 +21,7 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/cast-dlna-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/cast-dlna-0.3.0.tar.gz",
       "sha256": "a8536df71e00e9729531b51f2da3a11eb7b22f46e053e4b2edf94b2f115f1024",
       "size": 19908
     },
@@ -33,7 +33,7 @@
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/local-organizer-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/local-organizer-0.3.0.tar.gz",
       "sha256": "d5958a56fa0e40f60a2241889c1b255d2cd0cd1ce4630e22092938fbea1610ff",
       "size": 8251
     },
@@ -45,9 +45,35 @@
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/musicbrainz-metadata-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/musicbrainz-metadata-0.3.0.tar.gz",
       "sha256": "eccd57c097b3c0cf2d8299d6f96c21f415c1189f978f5bde221c437c0d6f52d6",
       "size": 9390
+    },
+    {
+      "id": "podcast",
+      "name": "开放播客订阅（RSS / Atom）",
+      "version": "0.3.1",
+      "description": "合规开放协议播客订阅插件，支持标准 RSS 2.0 / Atom 订阅管理、OPML 2.0 导入导出、定时增量刷新与同源安全音频/封面试听代理，严格遵守防 SSRF、防 XXE 与零曲库物理文件写权限红线。",
+      "capabilities": [
+        "schedule",
+        "ui"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/podcast-0.3.1.tar.gz",
+      "sha256": "5fe04f9c32a5cf87a065d443992ce4ade4e1cfea9b1d0eee4ccf3e5ad81e5338",
+      "size": 25431
+    },
+    {
+      "id": "radio",
+      "name": "公共开源网络电台",
+      "version": "0.3.1",
+      "description": "合规公共开源网络电台插件，对接社区开放目录 radio-browser.info 浏览与检索公开电台，支持自定义公开台站与收藏分组、定时存活探活以及防开放代理的同源流媒体在线试听。",
+      "capabilities": [
+        "schedule",
+        "ui"
+      ],
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/radio-0.3.1.tar.gz",
+      "sha256": "b9b539199326cc7a3b1effcd8f0d48503a8fe375a5b6ed453e942039218cd3c6",
+      "size": 22926
     },
     {
       "id": "webhook-notify",
@@ -57,7 +83,7 @@
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.0/webhook-notify-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.3.1/webhook-notify-0.3.0.tar.gz",
       "sha256": "26b401fd13af7543af5fa0d791aaa6a097211ccec8f6c2553d04f183ad1ab9b8",
       "size": 7751
     }

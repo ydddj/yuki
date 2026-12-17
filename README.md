@@ -6,8 +6,8 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.3.0`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.3.0`（非 root `10001:10001`）
+> 当前发行版本：**`v0.3.1`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.3.1`（非 root `10001:10001`）
 
 ---
 
@@ -70,6 +70,8 @@ Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换
 | --- | --- | --- |
 | `ai-recommend` | `ui` | 纯基于本地曲库元数据的 AI 推荐与歌单生成插件，支持用户自填 OpenAI 兼容接口（含本机 Ollama）与纯本地确定性规则兜底，严格过滤幻觉曲目 ID |
 | `cast-dlna` | `ui` | 局域网 DLNA / UPnP AVTransport 音频投屏插件，借助 Core 短时效无 Cookie 签名流向音箱、电视与功放推送本地无损音频 |
+| `podcast` | `schedule`, `ui` | 开放协议 RSS 2.0 / Atom 播客订阅插件，支持 OPML 2.0 导入导出、定时增量刷新与防开放代理同源安全音频/封面试听 |
+| `radio` | `schedule`, `ui` | 公共开源网络电台插件，对接社区开放目录 `radio-browser.info`、支持自定义公开台站与分组收藏、定时探活及防开放代理同源流试听 |
 | `musicbrainz-metadata` | `metadata` | 对接 MusicBrainz 与 Cover Art Archive 开放接口补全曲目元数据与封面候选 |
 | `local-organizer` | `organize` | 纯本地整理方案生成器（零网络请求、零物理文件写权限），生成飞牛兼容目录与标签整理意图 |
 | `webhook-notify` | `notify` | 通过标准 Webhook（可选 HMAC-SHA256 签名）推送任务与整理状态通知 |
@@ -83,7 +85,7 @@ Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换
 推荐结合 `IMAGE_DIGESTS.txt` 中的不可变镜像摘要（`sha256:...`）执行验签：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki:v0.3.0" \
+cosign verify "ghcr.io/ydddj/yuki:v0.3.1" \
   --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 ```
@@ -98,7 +100,7 @@ cosign verify "ghcr.io/ydddj/yuki@<sha256:...>" \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、5 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.3.0.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.3.1.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -112,7 +114,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.3.0.tar.gz`，亦可进入解压后的 `yuki-dist-v0.3.0/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.3.1.tar.gz`，亦可进入解压后的 `yuki-dist-v0.3.1/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
