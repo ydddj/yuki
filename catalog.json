@@ -9,7 +9,7 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/ai-recommend-0.3.4.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/ai-recommend-0.3.4.tar.gz",
       "sha256": "0674b63db999eeec11bea17d1beea11b4ec6fa61a86196b3341c099cd46dfd7d",
       "size": 22502
     },
@@ -21,7 +21,7 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/cast-dlna-0.3.4.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/cast-dlna-0.3.4.tar.gz",
       "sha256": "954b59e91f0a4f87a27ca79e93b14e590c83ddef91550c56869ff5acf54e57db",
       "size": 25511
     },
@@ -33,7 +33,7 @@
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/local-organizer-0.3.1.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/local-organizer-0.3.1.tar.gz",
       "sha256": "44b351dab627c2a8dcbdbd4dc9bf400afe534888a93aa4c2812cab19684db004",
       "size": 11362
     },
@@ -45,7 +45,7 @@
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/musicbrainz-metadata-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/musicbrainz-metadata-0.3.0.tar.gz",
       "sha256": "4a0e0e1fcd6437c46f7df277fc235b3788a441cb188a6fa3373f87b69a674372",
       "size": 15002
     },
@@ -58,7 +58,7 @@
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/podcast-0.3.6.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/podcast-0.3.6.tar.gz",
       "sha256": "6751c0a069efcc9b7f580208d1547aead84869245f9039b4ab70ae891f68db74",
       "size": 32414
     },
@@ -71,7 +71,7 @@
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/radio-0.3.6.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/radio-0.3.6.tar.gz",
       "sha256": "d86935609b4e58070a033f73b0ab870952332409867d26aae520b4d94684dbaf",
       "size": 29689
     },
@@ -83,7 +83,7 @@
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/webhook-notify-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.5.0/webhook-notify-0.3.0.tar.gz",
       "sha256": "16e95e95902b142c98e3d9b7e79e213c8e93482c67d19cb7535bdb7b25f6fda5",
       "size": 13128
     }
