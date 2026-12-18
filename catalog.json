@@ -4,26 +4,26 @@
     {
       "id": "ai-recommend",
       "name": "AI 曲库推荐与歌单生成",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "description": "纯基于用户本地曲库的合规 AI 推荐与歌单生成插件，支持 OpenAI 兼容接口（含本机 Ollama/vLLM）与纯本地确定性规则推荐兜底，零密钥泄漏且严守文件所有权单点。",
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/ai-recommend-0.3.3.tar.gz",
-      "sha256": "3eb8387935d1b3cc49bba5af7afd37ff6273e4b3fcf1c287c2c717d9b0e68b13",
-      "size": 22701
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/ai-recommend-0.3.4.tar.gz",
+      "sha256": "0674b63db999eeec11bea17d1beea11b4ec6fa61a86196b3341c099cd46dfd7d",
+      "size": 22502
     },
     {
       "id": "cast-dlna",
       "name": "DLNA / UPnP 局域网投屏",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "description": "合规局域网 DLNA / UPnP AVTransport 音频投屏插件，借助 Yuki Core 短时效签名流向局域网音箱、电视与功放推送本地无损音频，零主凭据暴露。",
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/cast-dlna-0.3.3.tar.gz",
-      "sha256": "59a8340e9aeda5c09733d0b868919c3d87f86a52ce47515b79b69f2ffeea19ac",
-      "size": 25624
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/cast-dlna-0.3.4.tar.gz",
+      "sha256": "954b59e91f0a4f87a27ca79e93b14e590c83ddef91550c56869ff5acf54e57db",
+      "size": 25511
     },
     {
       "id": "local-organizer",
@@ -33,7 +33,7 @@
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/local-organizer-0.3.1.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/local-organizer-0.3.1.tar.gz",
       "sha256": "44b351dab627c2a8dcbdbd4dc9bf400afe534888a93aa4c2812cab19684db004",
       "size": 11362
     },
@@ -45,35 +45,35 @@
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/musicbrainz-metadata-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/musicbrainz-metadata-0.3.0.tar.gz",
       "sha256": "4a0e0e1fcd6437c46f7df277fc235b3788a441cb188a6fa3373f87b69a674372",
       "size": 15002
     },
     {
       "id": "podcast",
       "name": "开放播客订阅（RSS / Atom）",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "合规开放协议播客订阅插件，支持标准 RSS 2.0 / Atom 订阅管理、OPML 2.0 导入导出、定时增量刷新与同源安全音频/封面试听代理，严格遵守防 SSRF、防 XXE 与零曲库物理文件写权限红线。",
       "capabilities": [
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/podcast-0.3.5.tar.gz",
-      "sha256": "1770efe0ee8fe67745989987941c8a258dfd75e61d309e6bbcb3ed8a1535dc15",
-      "size": 32361
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/podcast-0.3.6.tar.gz",
+      "sha256": "6751c0a069efcc9b7f580208d1547aead84869245f9039b4ab70ae891f68db74",
+      "size": 32414
     },
     {
       "id": "radio",
       "name": "公共开源网络电台",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "合规公共开源网络电台插件，对接社区开放目录 radio-browser.info 浏览与检索公开电台，支持自定义公开台站与收藏分组、定时存活探活以及防开放代理的同源流媒体在线试听。",
       "capabilities": [
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/radio-0.3.5.tar.gz",
-      "sha256": "1f47a4f2c9878bb76c93f826cb47f3d52d570d4b84aefda004c4a018b7a73f03",
-      "size": 29718
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/radio-0.3.6.tar.gz",
+      "sha256": "d86935609b4e58070a033f73b0ab870952332409867d26aae520b4d94684dbaf",
+      "size": 29689
     },
     {
       "id": "webhook-notify",
@@ -83,7 +83,7 @@
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.3/webhook-notify-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.4.4/webhook-notify-0.3.0.tar.gz",
       "sha256": "16e95e95902b142c98e3d9b7e79e213c8e93482c67d19cb7535bdb7b25f6fda5",
       "size": 13128
     }
