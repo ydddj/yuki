@@ -9,7 +9,7 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/ai-recommend-0.3.4.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/ai-recommend-0.3.4.tar.gz",
       "sha256": "0674b63db999eeec11bea17d1beea11b4ec6fa61a86196b3341c099cd46dfd7d",
       "size": 22502
     },
@@ -21,21 +21,21 @@
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/cast-dlna-0.3.5.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/cast-dlna-0.3.5.tar.gz",
       "sha256": "9c60edc2c5d3f317c10f6f6321b8011c8d6874a06d5c5693b87630cff8b19645",
       "size": 41868
     },
     {
       "id": "local-organizer",
       "name": "本地曲库整理规划器",
-      "version": "0.3.1",
-      "description": "纯本地、零联网的曲库整理意图规划插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），仅生成整理方案与风险提示，绝不触碰物理音频文件。",
+      "version": "0.3.2",
+      "description": "纯本地、零联网的曲库整理意图规划与收件箱只读审计插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），提供乱码修复建议、纯标准库繁简规范化与只读真假无损质量诊断，绝不触碰物理音频文件。",
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/local-organizer-0.3.1.tar.gz",
-      "sha256": "44b351dab627c2a8dcbdbd4dc9bf400afe534888a93aa4c2812cab19684db004",
-      "size": 11362
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/local-organizer-0.3.2.tar.gz",
+      "sha256": "1039f34cfa2c08965d414d4b68f6d2cd87d904ca549329aec69af7c6ebda00f9",
+      "size": 27332
     },
     {
       "id": "musicbrainz-metadata",
@@ -45,7 +45,7 @@
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/musicbrainz-metadata-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/musicbrainz-metadata-0.3.0.tar.gz",
       "sha256": "4a0e0e1fcd6437c46f7df277fc235b3788a441cb188a6fa3373f87b69a674372",
       "size": 15002
     },
@@ -58,7 +58,7 @@
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/podcast-0.3.6.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/podcast-0.3.6.tar.gz",
       "sha256": "6751c0a069efcc9b7f580208d1547aead84869245f9039b4ab70ae891f68db74",
       "size": 32414
     },
@@ -71,7 +71,7 @@
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/radio-0.3.6.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/radio-0.3.6.tar.gz",
       "sha256": "d86935609b4e58070a033f73b0ab870952332409867d26aae520b4d94684dbaf",
       "size": 29689
     },
@@ -83,7 +83,7 @@
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.6.0/webhook-notify-0.3.0.tar.gz",
+      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.0/webhook-notify-0.3.0.tar.gz",
       "sha256": "16e95e95902b142c98e3d9b7e79e213c8e93482c67d19cb7535bdb7b25f6fda5",
       "size": 13128
     }
