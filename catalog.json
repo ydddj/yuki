@@ -4,88 +4,165 @@
     {
       "id": "ai-recommend",
       "name": "AI 曲库推荐与歌单生成",
-      "version": "0.3.4",
+      "version": "1.0.0",
       "description": "纯基于用户本地曲库的合规 AI 推荐与歌单生成插件，支持 OpenAI 兼容接口（含本机 Ollama/vLLM）与纯本地确定性规则推荐兜底，零密钥泄漏且严守文件所有权单点。",
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/ai-recommend-0.3.4.tar.gz",
-      "sha256": "0674b63db999eeec11bea17d1beea11b4ec6fa61a86196b3341c099cd46dfd7d",
-      "size": 22502
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/ai-recommend-1.0.0-linux-amd64.tar.gz",
+          "sha256": "0644759f21de58f681863c7f8ba903365dccf2b6dc38e9b3e0e42e09ee808e59",
+          "file": "ai-recommend-1.0.0-linux-amd64.tar.gz",
+          "size": 1591470
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/ai-recommend-1.0.0-linux-arm64.tar.gz",
+          "sha256": "5cbef721a511c202482a39e0eaaadfcca8d9da9db34fc8fd5a8d302a0a6d5eff",
+          "file": "ai-recommend-1.0.0-linux-arm64.tar.gz",
+          "size": 1467128
+        }
+      }
     },
     {
       "id": "cast-dlna",
       "name": "DLNA / UPnP 局域网投屏",
-      "version": "0.3.6",
+      "version": "1.0.0",
       "description": "合规局域网 DLNA / UPnP AVTransport 音频投屏插件，借助 Yuki Core 短时效签名流向局域网音箱、电视与功放推送本地无损音频，零主凭据暴露。",
       "capabilities": [
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/cast-dlna-0.3.6.tar.gz",
-      "sha256": "ded40c4bb4d3c1b21d09396f633c69e2d028a25db2d8139cf802cab7b86284c7",
-      "size": 52932
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/cast-dlna-1.0.0-linux-amd64.tar.gz",
+          "sha256": "96668df66ae27ea2fc3484d4ef32b36b5c22d1c6d9883cdb70c191c4103bcf47",
+          "file": "cast-dlna-1.0.0-linux-amd64.tar.gz",
+          "size": 1953844
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/cast-dlna-1.0.0-linux-arm64.tar.gz",
+          "sha256": "bcf956265e44abce34bd40da140059dd3e591ee5bcc3176661d67c524c26cbb4",
+          "file": "cast-dlna-1.0.0-linux-arm64.tar.gz",
+          "size": 1813342
+        }
+      }
     },
     {
       "id": "local-organizer",
       "name": "本地曲库整理规划器",
-      "version": "0.3.2",
-      "description": "纯本地、零联网的曲库整理意图规划与收件箱只读审计插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），提供乱码修复建议、纯标准库繁简规范化与只读真假无损质量诊断，绝不触碰物理音频文件。",
+      "version": "1.0.0",
+      "description": "纯本地、零联网的曲库整理意图规划与收件箱只读审计插件，严格对齐飞牛音乐（trim.music v1.1.19）兼容契约（FN-01~FN-05），提供乱码修复建议、纯本地繁简规范化与只读真假无损质量诊断，绝不触碰物理音频文件。",
       "capabilities": [
         "organize"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/local-organizer-0.3.2.tar.gz",
-      "sha256": "1039f34cfa2c08965d414d4b68f6d2cd87d904ca549329aec69af7c6ebda00f9",
-      "size": 27332
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/local-organizer-1.0.0-linux-amd64.tar.gz",
+          "sha256": "e20c43aff1ff0ad29efeedb9128baa5004a573d59f99e0f1ad90311214d32ee0",
+          "file": "local-organizer-1.0.0-linux-amd64.tar.gz",
+          "size": 859147
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/local-organizer-1.0.0-linux-arm64.tar.gz",
+          "sha256": "42a09e26ab4fc77f215fb999da716599eb6f90a15204ef9e20fdbf042cec7b20",
+          "file": "local-organizer-1.0.0-linux-arm64.tar.gz",
+          "size": 796385
+        }
+      }
     },
     {
       "id": "musicbrainz-metadata",
       "name": "MusicBrainz 元数据与封面补全",
-      "version": "0.3.0",
+      "version": "1.0.0",
       "description": "基于 MusicBrainz API v2 与 Cover Art Archive 开放接口的合规元数据及封面候选查询插件（零商业流媒体源、零商业歌词抓取、零直接写库）。",
       "capabilities": [
         "metadata"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/musicbrainz-metadata-0.3.0.tar.gz",
-      "sha256": "4a0e0e1fcd6437c46f7df277fc235b3788a441cb188a6fa3373f87b69a674372",
-      "size": 15002
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/musicbrainz-metadata-1.0.0-linux-amd64.tar.gz",
+          "sha256": "8999f212aa4f8ec4267d7c60c380689ad85e9c36c4bfe60437907c38387244a7",
+          "file": "musicbrainz-metadata-1.0.0-linux-amd64.tar.gz",
+          "size": 1565942
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/musicbrainz-metadata-1.0.0-linux-arm64.tar.gz",
+          "sha256": "6af93ba7ab49fda446cfa9b2664e4bcfd9bf027c756a7bffbc4eac3b9e5e20b8",
+          "file": "musicbrainz-metadata-1.0.0-linux-arm64.tar.gz",
+          "size": 1444832
+        }
+      }
     },
     {
       "id": "podcast",
       "name": "开放播客订阅（RSS / Atom）",
-      "version": "0.3.6",
+      "version": "1.0.0",
       "description": "合规开放协议播客订阅插件，支持标准 RSS 2.0 / Atom 订阅管理、OPML 2.0 导入导出、定时增量刷新与同源安全音频/封面试听代理，严格遵守防 SSRF、防 XXE 与零曲库物理文件写权限红线。",
       "capabilities": [
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/podcast-0.3.6.tar.gz",
-      "sha256": "6751c0a069efcc9b7f580208d1547aead84869245f9039b4ab70ae891f68db74",
-      "size": 32414
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/podcast-1.0.0-linux-amd64.tar.gz",
+          "sha256": "1b484f4c1f0286aa028b4904685378c9ef63bca96eb337a4c888405ff898a427",
+          "file": "podcast-1.0.0-linux-amd64.tar.gz",
+          "size": 1899638
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/podcast-1.0.0-linux-arm64.tar.gz",
+          "sha256": "7190c3679ab031c0bb14509aeb53c56e94ed6e9dfa2b782f7f9246102741fa3f",
+          "file": "podcast-1.0.0-linux-arm64.tar.gz",
+          "size": 1763865
+        }
+      }
     },
     {
       "id": "radio",
       "name": "公共开源网络电台",
-      "version": "0.3.6",
+      "version": "1.0.0",
       "description": "合规公共开源网络电台插件，对接社区开放目录 radio-browser.info 浏览与检索公开电台，支持自定义公开台站与收藏分组、定时存活探活以及防开放代理的同源流媒体在线试听。",
       "capabilities": [
         "schedule",
         "ui"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/radio-0.3.6.tar.gz",
-      "sha256": "d86935609b4e58070a033f73b0ab870952332409867d26aae520b4d94684dbaf",
-      "size": 29689
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/radio-1.0.0-linux-amd64.tar.gz",
+          "sha256": "f1a4b6a1e3b0a0c9afd823e6813e4851f9db985cda1e60ff32771aea175886b9",
+          "file": "radio-1.0.0-linux-amd64.tar.gz",
+          "size": 1744754
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/radio-1.0.0-linux-arm64.tar.gz",
+          "sha256": "be6e76e6f6328bcc852c0cd81cc156a657f5deaa1aaffd2fea7ce117dd142a76",
+          "file": "radio-1.0.0-linux-arm64.tar.gz",
+          "size": 1611233
+        }
+      }
     },
     {
       "id": "webhook-notify",
       "name": "Webhook / RelayHub 事件通知",
-      "version": "0.3.0",
+      "version": "1.0.0",
       "description": "合规事件通知插件，支持通用 JSON Webhook 与 RelayHub 入站载荷，内置干跑测试模式、严格 SSRF 防护与零凭据日志脱敏。",
       "capabilities": [
         "notify"
       ],
-      "download_url": "https://github.com/ydddj/yuki/releases/download/v0.7.3/webhook-notify-0.3.0.tar.gz",
-      "sha256": "16e95e95902b142c98e3d9b7e79e213c8e93482c67d19cb7535bdb7b25f6fda5",
-      "size": 13128
+      "downloads": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/webhook-notify-1.0.0-linux-amd64.tar.gz",
+          "sha256": "4eb63db3d0369b80b5ae255ff35e9275adbf479392b93870e7d0d2a95b626425",
+          "file": "webhook-notify-1.0.0-linux-amd64.tar.gz",
+          "size": 1542263
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.8.0/webhook-notify-1.0.0-linux-arm64.tar.gz",
+          "sha256": "a76edaf55aad2f557e12376d4f2a23f72d1ff1405ad757d2d4f5a90a9300aa3c",
+          "file": "webhook-notify-1.0.0-linux-arm64.tar.gz",
+          "size": 1422274
+        }
+      }
     }
   ]
 }
