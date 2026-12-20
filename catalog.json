@@ -11,16 +11,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/ai-recommend-1.0.0-linux-amd64.tar.gz",
-          "sha256": "99fd6aec58ca893dc124f070e16755d0e7732f6d65b23a2793fb7f28912ec3b1",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/ai-recommend-1.0.0-linux-amd64.tar.gz",
+          "sha256": "0644759f21de58f681863c7f8ba903365dccf2b6dc38e9b3e0e42e09ee808e59",
           "file": "ai-recommend-1.0.0-linux-amd64.tar.gz",
-          "size": 1592143
+          "size": 1591470
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/ai-recommend-1.0.0-linux-arm64.tar.gz",
-          "sha256": "9291e317842eb3d93e6bd80fbb545ba0164da2e924495f94c888f68ebccd6060",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/ai-recommend-1.0.0-linux-arm64.tar.gz",
+          "sha256": "5cbef721a511c202482a39e0eaaadfcca8d9da9db34fc8fd5a8d302a0a6d5eff",
           "file": "ai-recommend-1.0.0-linux-arm64.tar.gz",
-          "size": 1471651
+          "size": 1467128
         }
       }
     },
@@ -34,16 +34,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/cast-dlna-1.0.0-linux-amd64.tar.gz",
-          "sha256": "ff63476518e5e8a9ce5c9751f0a3b37772d801526ee8b5e47e012b17dc710c88",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/cast-dlna-1.0.0-linux-amd64.tar.gz",
+          "sha256": "96668df66ae27ea2fc3484d4ef32b36b5c22d1c6d9883cdb70c191c4103bcf47",
           "file": "cast-dlna-1.0.0-linux-amd64.tar.gz",
-          "size": 1958246
+          "size": 1953844
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/cast-dlna-1.0.0-linux-arm64.tar.gz",
-          "sha256": "9871f2dc94d5bc3f982d8b8743529a37c0950c8deae8bc85136dd79fae50c16f",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/cast-dlna-1.0.0-linux-arm64.tar.gz",
+          "sha256": "bcf956265e44abce34bd40da140059dd3e591ee5bcc3176661d67c524c26cbb4",
           "file": "cast-dlna-1.0.0-linux-arm64.tar.gz",
-          "size": 1820897
+          "size": 1813342
         }
       }
     },
@@ -57,16 +57,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/local-organizer-1.0.0-linux-amd64.tar.gz",
-          "sha256": "ecebb433d0b2da78bf4d24eb4c7add02e8a448cc9b8a8a8b5c8ebce026f2896a",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/local-organizer-1.0.0-linux-amd64.tar.gz",
+          "sha256": "e20c43aff1ff0ad29efeedb9128baa5004a573d59f99e0f1ad90311214d32ee0",
           "file": "local-organizer-1.0.0-linux-amd64.tar.gz",
-          "size": 858788
+          "size": 859147
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/local-organizer-1.0.0-linux-arm64.tar.gz",
-          "sha256": "e3f1a36b8b62edde65800fb818c58836a8e0d9ba719ffd9547159c95c9401b57",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/local-organizer-1.0.0-linux-arm64.tar.gz",
+          "sha256": "42a09e26ab4fc77f215fb999da716599eb6f90a15204ef9e20fdbf042cec7b20",
           "file": "local-organizer-1.0.0-linux-arm64.tar.gz",
-          "size": 796967
+          "size": 796385
         }
       }
     },
@@ -80,16 +80,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/musicbrainz-metadata-1.0.0-linux-amd64.tar.gz",
-          "sha256": "58225a7ec0b4e626819ad3674de5b531e95e0f7d8b13e7773a22560afa10866f",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/musicbrainz-metadata-1.0.0-linux-amd64.tar.gz",
+          "sha256": "8999f212aa4f8ec4267d7c60c380689ad85e9c36c4bfe60437907c38387244a7",
           "file": "musicbrainz-metadata-1.0.0-linux-amd64.tar.gz",
-          "size": 1567156
+          "size": 1565942
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/musicbrainz-metadata-1.0.0-linux-arm64.tar.gz",
-          "sha256": "b5c12017bfacacbec897b3e1657fdab0333906d8fd7795dcfd188a76934ca35e",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/musicbrainz-metadata-1.0.0-linux-arm64.tar.gz",
+          "sha256": "6af93ba7ab49fda446cfa9b2664e4bcfd9bf027c756a7bffbc4eac3b9e5e20b8",
           "file": "musicbrainz-metadata-1.0.0-linux-arm64.tar.gz",
-          "size": 1449067
+          "size": 1444832
         }
       }
     },
@@ -104,16 +104,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/podcast-1.0.0-linux-amd64.tar.gz",
-          "sha256": "311936b7392abb7a8ae2b3fc0850fa5d172f4fd86e25e425ecfc817fe8cc0b64",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/podcast-1.0.0-linux-amd64.tar.gz",
+          "sha256": "1b484f4c1f0286aa028b4904685378c9ef63bca96eb337a4c888405ff898a427",
           "file": "podcast-1.0.0-linux-amd64.tar.gz",
-          "size": 1902742
+          "size": 1899638
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/podcast-1.0.0-linux-arm64.tar.gz",
-          "sha256": "63e031ca4fdb002c0e096146a7dd73c3504e592eac2399a865627566ab202add",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/podcast-1.0.0-linux-arm64.tar.gz",
+          "sha256": "7190c3679ab031c0bb14509aeb53c56e94ed6e9dfa2b782f7f9246102741fa3f",
           "file": "podcast-1.0.0-linux-arm64.tar.gz",
-          "size": 1769686
+          "size": 1763865
         }
       }
     },
@@ -128,16 +128,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/radio-1.0.0-linux-amd64.tar.gz",
-          "sha256": "5ed7df0627d3e7f32a9a35cde23e04146aa31b864bb8eb76d3fbd11b0bf12bb2",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/radio-1.0.0-linux-amd64.tar.gz",
+          "sha256": "f1a4b6a1e3b0a0c9afd823e6813e4851f9db985cda1e60ff32771aea175886b9",
           "file": "radio-1.0.0-linux-amd64.tar.gz",
-          "size": 1746254
+          "size": 1744754
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/radio-1.0.0-linux-arm64.tar.gz",
-          "sha256": "26eb25873ae3c30aee1c915c683628cd634165c5eafc82d8e1f95085df582e34",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/radio-1.0.0-linux-arm64.tar.gz",
+          "sha256": "be6e76e6f6328bcc852c0cd81cc156a657f5deaa1aaffd2fea7ce117dd142a76",
           "file": "radio-1.0.0-linux-arm64.tar.gz",
-          "size": 1616803
+          "size": 1611233
         }
       }
     },
@@ -151,16 +151,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/webhook-notify-1.0.0-linux-amd64.tar.gz",
-          "sha256": "55fa40af781df6ecd5dfc00c1eabdff10a54e020f32ca8d80b3b6aab3b706aff",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/webhook-notify-1.0.0-linux-amd64.tar.gz",
+          "sha256": "4eb63db3d0369b80b5ae255ff35e9275adbf479392b93870e7d0d2a95b626425",
           "file": "webhook-notify-1.0.0-linux-amd64.tar.gz",
-          "size": 1543744
+          "size": 1542263
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.9.0/webhook-notify-1.0.0-linux-arm64.tar.gz",
-          "sha256": "38ea0c6fdbe3a3592e923d042a2e74c2b1da2da5929ab2460dff9959ad3ab7ed",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.10.0/webhook-notify-1.0.0-linux-arm64.tar.gz",
+          "sha256": "a76edaf55aad2f557e12376d4f2a23f72d1ff1405ad757d2d4f5a90a9300aa3c",
           "file": "webhook-notify-1.0.0-linux-arm64.tar.gz",
-          "size": 1427316
+          "size": 1422274
         }
       }
     }
