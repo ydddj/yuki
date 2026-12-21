@@ -1,11 +1,11 @@
-c22d460b200287451155af11978b1f3518e4beb2a36d4df43d65eb3520d1f461  IMAGE_DIGESTS.txt
+fea7d1a53777413ebdf5473bc2e255f8dd74fcffb775dda428d16cc04fb0e33a  IMAGE_DIGESTS.txt
 b60197860bfcad607ebad050031373671af07757320a0e84b83a2fc6074cef92  ai-recommend-1.1.0-linux-amd64.tar.gz
 73a8dcbdcf76159f9a9e2d3175f618ef31ca5f453f8678b6068512caec2dc47c  ai-recommend-1.1.0-linux-arm64.tar.gz
 806cd3d01f5cd1700a7eea0593114867af4e7e2b6b09efeef5990309ff676eec  cast-dlna-1.0.0-linux-amd64.tar.gz
 e324f17222d9cffcee38a934b40e8fd096e96243d57f6b170b8dbb25db2d4aa0  cast-dlna-1.0.0-linux-arm64.tar.gz
-bbd2cf0fb1c0ec260f60c803c4e854259081a818143c3267340338708eadcb0f  catalog.json
-a16440d1ae7b75fdd95e70260f657dedf685e079b6d8fa4f9634a4f8aff0ef7c  docker-compose.fnos.yml
-6d9d7d1ce14eff4590ec083a0bed34498579c155c855010814eb93b6c99413e5  docker-compose.yml
+016e5f7ca85fee4d52148b0d18f4c9cfb1ff2186b5281f9650567d15ab217f98  catalog.json
+547d7509d282599b8d7777fc24b28a87e478aee7ece56fd2edc1fa477fb41795  docker-compose.fnos.yml
+cea353871674179380141f4e7389de8ca8b4c3216550d12c686fd52189ecf329  docker-compose.yml
 dd52506df3c23b832113dcee8651427cf5629e904b34b50a74d84cb8ed471c62  local-organizer-1.0.0-linux-amd64.tar.gz
 36ee4976780e4f474fd1d870cd0f2d00d37cb279752f4a06d36a3763da5bca07  local-organizer-1.0.0-linux-arm64.tar.gz
 bafeb27bd5e96825e41b5dabfa94bbab1a6808b75b98d0c6aefcbd67b16d71e8  musicbrainz-metadata-1.0.0-linux-amd64.tar.gz
@@ -16,4 +16,4 @@ d56dc03ee7459cfc32bebfeb6c414a47ee98277e7f31ef00cb36c86534e7d4f7  podcast-1.0.0-
 3bf26e4d7de40269d58a5ea9777fd8b59cac015ab06647d1d80fc39fa131e256  radio-1.0.0-linux-arm64.tar.gz
 ed7a1987e01831a265ebf5f80b87797b3b05a49235b77d703e5616a21871c56f  webhook-notify-1.0.0-linux-amd64.tar.gz
 83b18f88d4ebb8ed7370e6a7a8a3d1da34b607e2c34d749d45b459f3700b282f  webhook-notify-1.0.0-linux-arm64.tar.gz
-7f70cd17c6965cb43c9a2a8b0f632f59cb4a110e8f0ce4ae0fa11d9b485ce24b  yuki-dist-v0.12.1.tar.gz
+a03575d46e6504b4a29645912c89db7690f0c9841ed52e5d7a297320f6197776  yuki-dist-v0.12.2.tar.gz
