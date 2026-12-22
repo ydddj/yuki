@@ -4,7 +4,7 @@
 # 完整飞牛兼容规范（FN-01 ~ FN-05）与收藏/歌单断链防护说明请查阅 README.md
 services:
   yuki:
-    image: ghcr.io/ydddj/yuki:0.12.5
+    image: ghcr.io/ydddj/yuki:0.12.6
     container_name: yuki
     restart: unless-stopped
     security_opt:
