@@ -2,6 +2,15 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.13.3] - 2026-12-23
+
+### 新增与优化
+- **容器待洗版目录默认 `/inbox`、内置 `/mv` 属主预置与只读路径文案精简**：容器镜像构建期预建 `/inbox` 与 `/mv` 空目录属主（`chown -R yuki:yuki /data /inbox /mv /staging /trash`，确保未挂载宿主机目录时以非 root `10001:10001` 运行也可正常读写 `/inbox` 与下载 MV，同时启动入口 `docker-entrypoint.sh` 严格保持绝不触碰 `/music`、`/inbox`、`/mv` 属主与权限的安全红线）并默认设置 `YUKI_INBOX_DIR=/inbox`，同步更新 Docker Compose 模板注释；系统管理「下载与落库策略」中的目录展示文案精简为「曲库根目录」与「待洗版目录」，移除冗余环境变量与只读括号提示。
+- **「搜下入库」在线试听边听边存钩子边界加固**：复用协议驱动的 `dispatchTeeSaveTrigger("play", ...)` 机制（动态探测启用了 `tee_save.trigger` 的中立插件，累计满 `30s` 或自然播完 `≥10s` 触发 `play`，本地已存在曲目不触发，切歌/停止/切会话严格复位防误触），新增试听缓存一键原子入库（`commitDiscoverPreviewCache`）成功后自动抑制同曲重复触发保护，并补齐真实无头 Chromium 端到端验证。
+- **任务中心 SSE 原地局部更新（零闪烁）与视觉升级**：新增任务中心原地增量刷新机制（`updateJobsViewInPlace`），收到 `/api/jobs/stream` 高频 SSE 进度推送或连接状态变更时直接原地更新已有任务卡片的进度条、百分比、摘要、状态胶囊与顶部筛选实时数量角标，不再清空重建整页 DOM，彻底消除列表闪烁、滚动跳动与详情弹窗中断；同步移除无意义的 `::` 拖拽手柄与主标题中的长随机 ID，统一中文化队列分类、发起人与常见英文扫描统计摘要，为运行中与排队中任务卡片补充主题色高亮左缘与原生 `<progress>` 进度条，并将「详情」弹窗升级为结构化信息卡片加可折叠原始 JSON 视图（全程遵循严格 CSP 零内联样式与纯 `textContent` 防 XSS）。
+- **持久化任务意外中断自动断点续跑、3 次崩溃熔断与手动「继续执行」（零新增设置项）**：新增 SQLite Migration v20（`jobs.checkpoint_json` 与 `jobs.crash_recovery_count`），服务重启完成写前文件日志恢复（`recover_pending_file_ops`）后自动扫描并续跑意外中断的可恢复持久化任务（深度健康体检 `library.health_deep_scan`、健康批修 `library.health_fix`、纯本地简繁规范 `library.zh_norm`、智能元数据补全 `library.metadata_enrich` 均按稳定 `recording_id` 顺序定期持久化断点并从断点精准续跑，扫描/批量洗版/导入/热备等幂等任务自动安全重入队），启动时自动以零符号链接跟随方式安全清理 `staging_dir` 孤立临时目录与备份半成品 `.yuki-backup-*.tmp`；显式取消中的任务严禁复活直接落盘 `cancelled`，同一任务连续异常中断满 3 次自动触发防死循环熔断转为 `interrupted` 并保留断点；新增管理员接口 `POST /api/jobs/{id}/resume`（含同组同类型活跃任务防重入 `409` 校验、崩溃计数清零与 `job.resume` 审计日志），在任务中心与曲库维护页近期任务横幅中为 `interrupted` 及可续跑 `failed` 卡片提供紧凑「继续执行」按钮并联动 SSE 原地实时刷新。
+- **曲库体检页「智能刮削补全」支持按当前筛选分类一键批补（与「一键原位批修」对称交互）**：未勾选曲目时按钮显示为「智能刮削补全」，在「全部异常」「基础标签缺失」「缺少封面」分类下有可补全缺项时默认启用，点击后弹出对应范围确认弹窗（标明筛选范围、预计待处理数量与「只填缺项不覆盖手工值」，超 500 首自动提示并启用断点续传），省略 `recording_ids` 按 `scope`（`all_missing` / `missing_tags` / `missing_cover`）直接向 `/api/library/metadata/enrich/async` 提交；在纯本地格式/归组异常分类（`missing_fn03_fields` / `fn02_mp3_oversize` / `fn05_bad_separator` / `mixed_chinese_script`）或无可刮削缺项时自动禁用并提示改用「一键原位批修」或勾选具体曲目；一旦勾选曲目即原地切换为「智能刮削补全所选 (N)」并沿用 `recording_ids` 白名单精准补全。
+
 ## [0.13.2] - 2026-12-23
 
 ### 新增与优化
