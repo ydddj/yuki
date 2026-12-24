@@ -2,6 +2,22 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.13.8] - 2026-12-24
+
+### 新增与优化
+- **下载与整理入库仅内嵌封面（不再生成同目录 `cover.jpg`）**：下载入库、本地导入与原位换轨/洗版在写入封面时一律仅将封面内嵌至音频文件内（继续受既有「下载与落库策略 · 内嵌封面图片」开关与 MP3 FN-02 2 MiB 限制控制，默认开启），不再在专辑同目录新建或覆写 `cover.jpg` / `cover.png`，保持曲库目录整洁且零新增冗余设置项；若专辑目录中原本已存在存量封面文件，系统保持严格只读兼容与原样不触碰，同时保留曲库健康检查针对超 8 MiB MP3 ID3v2 防爆的特殊安全导出兜底，以及历史任务/接口字段 `overwrite_cover` 的向后兼容。
+- **任务中心「歌曲下载 / MV 下载」独立顶栏分类与 MV 专属卡片**：任务中心顶部筛选胶囊升级为「全部 / 歌曲下载 / MV 下载 / 曲库维护 / 其他」5 档（向后兼容旧版 `category=download` 聚合查询，批量「重试失败」与「清除已完成」严格限定在当前分类范围内并展示明确范围确认提示）；后端 `display_meta` 增量输出 `media_kind`（`audio` / `mv`）、`mv_id` 与 MV 规格摘要（如 `1080P · MP4`）并对诊断/封面链接执行严格脱敏；卡片与详情弹窗新增色系区分的「歌曲」/「MV」媒体徽章（移除硬编码标题前缀），已完成 MV 下载任务支持一键「看 MV」直接唤起 16:9 沉浸影院播放弹窗。
+- **曲库增量扫描实时平滑进度条**：后端 `library.scan` 在目录遍历阶段即接入节流进度回调（平滑覆盖 `5%→35%` 目录遍历、`35%→92%` 逐曲扫描与 `92%→100%` 缺失文件核对全过程，兼顾高频写入节流与取消响应），`POST /api/library/scan` 在单一 SQLite `Immediate` 事务内原子防重入，`GET /api/library/stats` 仅对外投影脱敏 `latest_scan` 最小摘要（不含宿主机路径、`created_by` 与原始 `payload`）；WebUI 将唯一扫描进度条提升至「音乐库」顶栏正下方（跨总览、歌曲、歌手、专辑、流派、歌单、统计等全部子页持续可见），点击「增量扫描曲库」零延迟即时呈现带 `<progress>` 进度条、中文阶段文案、百分比与管理员「取消扫描」入口的动态卡片，按钮同步显示「扫描中 XX%」防重复点击，历史已完成扫描刷新页面不常驻占位，本次会话观察到的洁净完成提示在约 8 秒后温和收起（同时支持手动关闭，失败或含异常曲目则保留至手动关闭）。
+- **MV 影库目录扫描实时进度条与防重入**：`POST /api/mvs/scan` 对齐曲库扫描在单一 SQLite `Immediate` 事务内实现活跃任务原子防重入（已有运行中/排队中 `mv.scan` 时返回 `already_running: true` 与原任务），`GET /api/mvs` 增量附带脱敏 `latest_scan` 最小摘要支撑切回与刷新自动恢复；后端 `scan_mv_root_with_posters` 与任务执行器补齐遍历视频目录（`5%→30%`）、逐批探测元数据/海报入库（`30%→92%`）与缺失核对收口（`92%→100%`）的全阶段平滑进度与 `>=150ms` 节流推送；MV 影库工具栏正下方挂载与曲库扫描风格统一的 `#mvScanStatusSlot` 实时进度条（中文阶段文案、`<progress>` 进度条、百分比、「查看任务」与管理员「取消扫描」按钮、防重点击「排队中… / 扫描中 XX%」按钮态、完成后自动刷新 MV 列表与海报，历史洁净完成态刷新不常驻占位，本次会话完成提示约 8 秒自动收起且可手动关闭）；曲库与 MV 扫描前端轮询同步补齐有界指数退避重试，避免偶发网络波动静默停更。
+- **底部播放条新增「播放模式」按钮、桌面端「更多」菜单与角标去重及概览最近任务摘要美化**：底部播放条 `.yk-audio-tools` 在收藏按钮左侧新增 `#audioModeBtn` 播放模式切换按钮（与全屏底栏 `#fsModeBtn` 图标与状态 100% 同步）；桌面端隐藏 `#audioMoreMenu` 中与工具栏重复的「收藏当前曲目 / 播放模式 / 播放队列」3 项及 `#audioMoreBtn` 上与队列按钮重复的队列数字角标，同时在 `<= 768px` 移动端窄屏自动恢复展示，兼顾桌面端一屏清爽与移动端迷你条完整能力；概览页「最近后台任务」卡片优先基于 `display_meta` 与中文日志映射展示「歌手 - 歌名 · 已入库」等简洁中文摘要，替代原始英文路径文案。
+- **普通成员视角隐藏容器安装授权入口**：普通用户（`role === "user"`）登录时不再渲染账号与安全页的「容器安装授权」卡片、不展示顶部授权提醒横幅且不拉取 `/api/license/status`，管理员原有授权管理、激活与横幅提醒保持不变。
+- **管理员后台「播放监控」与 OpenSubsonic `getNowPlaying` 联动**：在系统管理新增仅管理员可见的「播放监控」子页（零数据库迁移变更、零新增冗余设置项），以纯内存 `NowPlayingRegistry`（65 秒惰性 TTL、全局/单用户上限驱逐、停播/登出/吊销/禁用与删除用户即时清理）实时追踪 WebUI 节流心跳与 OpenSubsonic `/rest/scrobble`（`submission=false`）及 `/rest/stream` 活跃会话，并新增 `/rest/getNowPlaying` 接口（管理员可见全站、普通成员仅可见自身）；后台监控面板集成了 5 秒可见页静默自动刷新的「正在播放」、支持今日/近7天/近30天/全部本地时区统计与单用户常听 Top 曲目/近期播放下钻的「用户播放时长统计」、以及支持按用户筛选与分页加载的「最近已播放流水」，同时严格限制普通成员不可见、不可通过路由进入且零发起管理员监控请求。
+- **完整混合歌单（本地优先 + 通用外部曲目引用）与自动原位转正**：数据库无损升级至 `schema_version=22`，在不破坏现有 `playlist_items` 四层身份约束的基础上新增中立独立表 `playlist_external_items`；`PUT /api/playlists/{id}/tracks` 与 `PUT /api/plugin/playlists/{id}/tracks` 在 100% 向后兼容旧 `recording_ids` 载荷的同时新增有序混合 `items`（`local` + `external`）原子写入与严格字段/URL/敏感键清洗，`GET /api/playlists` 与 `GET /api/playlists/{id}` 统一输出 `track_count` / `local_track_count` / `external_track_count` 及按全局 `position` 合并的有序曲目列表；下载入库与曲库扫描新增/更新本地曲目后自动在原位将匹配的外部引用转正为本地曲目并保持去重唯一；OpenSubsonic 与 M3U8 导出严守纯本地曲目边界，歌单去重安全保留外部引用；`POST /api/sources/preview` 与 `POST /api/sources/import` 支持空 `plugin_id` 时按已启用 `source` 插件能力动态执行两阶段路由并复用 `net_guard` SSRF 防护与诊断脱敏；WebUI 歌单页原生渲染「本地 Y / 在线 Z」摘要与「在线」胶囊徽章，支持管理员一键试听（绝不触发本地播放心跳）、一键下载入库（完成后自动刷新原位转正）以及「播放全部 / 随机播放」本地与在线平滑衔接。
+
+### 修复
+- **MV 目录扫描与并发 MV 入库冲突修复**：重构 `scan_mv_root_with_posters` 为扫描前仅查询存量总数、逐批在 `TransactionBehavior::Immediate` 事务内现查现写并保留并发入库写入的 `id`、标题、关联曲目/艺人及海报哈希，同时在缺失核对阶段二次核验物理文件存在性，彻底根治扫描期间并发 MV 入库触发 `UNIQUE(storage_backend, locator)` 冲突或被误标 `missing` 的问题。
+- **移动端全屏播放器防滚动穿透与防底部露底**：打开/关闭全屏播放页时同步在 `<html>` 与 `<body>` 上切换 `has-fs-player` 并锁定根滚动容器（`overflow: hidden; overscroll-behavior: none`）；全屏层 `.yk-fs-player` 启用 `height: 100%; min-height: 100dvh; overscroll-behavior: none; touch-action: none` 兼容动态视口高度，仅在内部可滚动区域（`.yk-fs-lyrics-scroll`、`.yk-fs-queue-body`、`.yk-fs-dock-more-panel`）及 `.yk-audio-more-menu` 放行 `touch-action: pan-y; overscroll-behavior: contain` 与安全限高 `max-height: min(68dvh, 520px)`，彻底消除手机端上下滑动穿透底层页面与地址栏收起导致的底部露底问题。
+
 ## [0.13.7] - 2026-12-24
 
 ### 新增与优化
