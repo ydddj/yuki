@@ -1,13 +1,14 @@
-1c66f0ce061513663510ecf37827ed038f03da8b5a138b57ef70346054c95650  IMAGE_DIGESTS.txt
-1d7bdb989ab2a0bc6e52cd76e6c6cfe005d84fa0ac0929e2fe62a440562bd9f3  ai-recommend-1.1.0-linux-amd64.tar.gz
-a142197907c891869e3e004cd4f3b8e8a5d940c310ca4c9b90c2aa148e541711  ai-recommend-1.1.0-linux-arm64.tar.gz
+086d470947022c64d2c29b37b428a6eb4738136ce607a9afc67c082f06788552  IMAGE_DIGESTS.txt
+aa733dfcb1c2267be89e92d0c181f376f99ee3ebb06a8b34219c01fb4b8af7ad  ai-recommend-1.1.0-linux-amd64.tar.gz
+177b5671b292d5ccafb1d3d9ed6ebdd27742c217bdd6d1f199e5340095beb204  ai-recommend-1.1.0-linux-arm64.tar.gz
 58cb8ac979d27765ae5b69a45cbefb9dbb0f675dd70d38cf74a3eaabe20e42be  cast-dlna-1.0.0-linux-amd64.tar.gz
 2df2ad1f443acfc49ab99f40d996df08f6d5b00b72f98df03f72bfa0973e1dde  cast-dlna-1.0.0-linux-arm64.tar.gz
-d3fb047b1179c126a6f1011c43aa519ce82b1544264fcc54d1ee483574dad508  catalog.json
-875a7b04831c0290546473e6fa35587dd4a0304141a0e9509cc274ea86d96a03  docker-compose.fnos.yml
-5d0eae6398341026f3a9e660a0fca772bc086b8d88aa0cf0b0f3d46b531fe12e  docker-compose.yml
+cc74e06ab8b8cec81c205a0e11e880dbaeeb39d479ad25e2f8c7fdeb1175963e  catalog.json
+fbca549ac7ee8f637a4c13ede356974e350b0e856d1be1235efbb10949af52b0  cosign.pub
+a888261ef35627215175aedc256e7a42ca71ffc547fb07d53bbb92b667106564  docker-compose.fnos.yml
+f281317a32c29e85589c382abdeace1b2ea57f00ee87ecdf8557dcae4e8381b9  docker-compose.yml
 2e736c359a4c16446c0eb8249a8c3e6912331d570dec2aa97600c9946659e49a  local-organizer-1.1.0-linux-amd64.tar.gz
-255bec21207c5d506beb73fa8ed5b15ee2b9760b4c2659fcb5894eb7449522f4  local-organizer-1.1.0-linux-arm64.tar.gz
+e88e2ece6c266a66f2798e4463935bca54109d88983e6e73a0c0eb97dc78e876  local-organizer-1.1.0-linux-arm64.tar.gz
 1cb3585d79d5c2943a13e383a2a5feedb17b5ab2fbaf756cff9c7502b4da8c7d  musicbrainz-metadata-1.1.0-linux-amd64.tar.gz
 df59339b250f62676eda0f2016b335a063a02dafb249fd55efc33ba4e319f8c1  musicbrainz-metadata-1.1.0-linux-arm64.tar.gz
 62ce8a81f8b6cd8ac85a4b2c00c8a635c62ab2bb9df8e6c0a015065771698120  podcast-1.0.0-linux-amd64.tar.gz
@@ -16,4 +17,4 @@ d0e5d5b14214a9793bdcaf81267e81a9029b15e377679dd3b3adad9a7a0793a5  radio-1.0.0-li
 a4109bedf50f87b22227ca95527d21d318ce8bfdfff976d98796172adc95c238  radio-1.0.0-linux-arm64.tar.gz
 dbd42e9bce6670f85c6c9bd2174c188f2960d16702dda0e4aeccc5b6dac999d7  webhook-notify-1.0.0-linux-amd64.tar.gz
 3d809d3f8e7e353d68ffb1fa08a38b720a77355c81403a7e9f64cd89c6212e8f  webhook-notify-1.0.0-linux-arm64.tar.gz
-f9da1fb2c86dbd683059e32c4eb82cdee2f705992f7c727d80f5f14ca7c54f19  yuki-dist-v0.14.2.tar.gz
+a20b6b5fac2905a0a748106ccad315ccb9570a6f5285e25fb10b50713ea5036d  yuki-dist-v0.14.3.tar.gz

@@ -6,8 +6,8 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.14.2`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.14.2`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
+> 当前发行版本：**`v0.14.3`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.14.3`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
 >
 > 更新日志：[CHANGELOG.md](./CHANGELOG.md)
 
@@ -84,27 +84,36 @@ Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换
 
 ## 供应链验签与制品校验
 
-### 1. 使用 Cosign 验证容器镜像签名（GitHub Actions OIDC 无密钥签名）
+### 1. 使用 Cosign 验证容器镜像签名（双官方签发通道）
 
-推荐结合 `IMAGE_DIGESTS.txt` 中的不可变镜像摘要（`sha256:...`）执行验签：
+Yuki 镜像支持以下两条官方签发通道（请先从本仓库或 Release 附件下载 `IMAGE_DIGESTS.txt`；本地构建版本同时下载 `cosign.pub`）：
+
+#### 通道 A：本地发布构建（默认）
+
+使用本仓库及 Release 附件随附的官方公钥 `cosign.pub` 校验镜像签名（无需 Rekor 透明日志，仍需联网向 GHCR 读取签名清单）：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki:v0.14.2" \
-  --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
-  --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+IMAGE_DIGEST="$(awk '/^ghcr\.io\/ydddj\/yuki@sha256:/ {sub(/^[^@]+@/, "", $1); print $1; exit}' IMAGE_DIGESTS.txt)"
+test -n "${IMAGE_DIGEST}"
+cosign verify --key cosign.pub --insecure-ignore-tlog=true "ghcr.io/ydddj/yuki@${IMAGE_DIGEST}"
 ```
 
-若已获取 `IMAGE_DIGESTS.txt` 中的不可变摘要 `<sha256:...>`，可直接校验摘要引用：
+#### 通道 B：GitHub Actions 手动 `release.yml` 发布 / 历史 CI 发布
+
+若对应 Release 说明标注由 GitHub Actions OIDC 无密钥签发（或验证历史 CI 发布版本），请使用 GitHub OIDC 身份验签：
 
 ```bash
-cosign verify "ghcr.io/ydddj/yuki@<sha256:...>" \
-  --certificate-identity-regexp "^https://github\\.com/ydddj/yuki(?:-src)?/\\.github/workflows/release\\.yml@refs/(?:tags/v|heads/main)" \
-  --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+IMAGE_DIGEST="$(awk '/^ghcr\.io\/ydddj\/yuki@sha256:/ {sub(/^[^@]+@/, "", $1); print $1; exit}' IMAGE_DIGESTS.txt)"
+test -n "${IMAGE_DIGEST}"
+cosign verify \
+  --certificate-identity-regexp '^https://github\.com/ydddj/yuki-src/\.github/workflows/release\.yml@.*' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+  "ghcr.io/ydddj/yuki@${IMAGE_DIGEST}"
 ```
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.2.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.3.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -118,7 +127,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.14.2.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.2/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.14.3.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.3/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
