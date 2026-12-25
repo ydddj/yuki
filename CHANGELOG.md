@@ -2,6 +2,13 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.14.4] - 2026-12-26
+
+### 新增与优化
+- **第 8 款官方纯 Rust 静态多架构合规插件 `acoustid-fingerprint` v1.0.0**：基于 `symphonia`（MPL-2.0）与 `rusty-chromaprint`（MIT）实现纯本地只读有界解码与 Chromaprint 声学指纹计算（零 `fpcalc`/`FFmpeg`、零 GPL/AGPL/LGPL 依赖），支持按用户自配 AcoustID API Key 经 `api.acoustid.org` 开放合规接口反查 MusicBrainz 录音与专辑元数据候选，全链路强制零密钥脱敏与 Pinned DNS 防 SSRF 边界。
+- **Core 插件只读音频桥接端点**：新增 `GET/HEAD /api/plugin/library/recordings/{id}/audio`，强制校验插件身份令牌与 `library:read` 权限作用域，仅流式暴露曲库内受校验的活跃本地音频资产，严守文件所有权单点铁律与零路径越权边界。
+- **多源智能元数据补全接入声学指纹调度**：升级单曲智能择优与批量元数据补全引擎，新增声学指纹置信评分、时长守护与跨插件封面补全；针对无标签及纯序号占位曲目（如 `01` / `Track 01` / `音轨 1`）自动优先触发声学指纹识别，有有效文本线索曲目保持文本元数据插件优先并以声学指纹作兜底。
+
 ## [0.14.3] - 2026-12-26
 
 ### 新增与优化

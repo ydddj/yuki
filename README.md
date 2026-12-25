@@ -6,8 +6,8 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.14.3`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.14.3`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
+> 当前发行版本：**`v0.14.4`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.14.4`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
 >
 > 更新日志：[CHANGELOG.md](./CHANGELOG.md)
 
@@ -77,6 +77,7 @@ Yuki 所有标签写回、健康批修、重复归并、整理落盘与原位换
 | `podcast` | `schedule`, `ui` | 开放协议 RSS 2.0 / Atom 播客订阅插件，支持 OPML 2.0 导入导出、定时增量刷新与防开放代理同源安全音频/封面试听 |
 | `radio` | `schedule`, `ui` | 公共开源网络电台插件，对接社区开放目录 `radio-browser.info`、支持自定义公开台站与分组收藏、定时探活及防开放代理同源流试听 |
 | `musicbrainz-metadata` | `metadata` | 对接 MusicBrainz 与 Cover Art Archive 开放接口补全曲目元数据与封面候选 |
+| `acoustid-fingerprint` | `metadata` | 纯 Rust 本地只读音频解码与 Chromaprint 声学指纹识别插件，对接 AcoustID 开放接口反查无标签/误标曲目元数据（零外部依赖、零 GPL/AGPL/LGPL） |
 | `local-organizer` | `organize` | 纯本地整理方案生成器（零网络请求、零物理文件写权限），生成飞牛兼容目录与标签整理意图 |
 | `webhook-notify` | `notify` | 通过标准 Webhook（可选 HMAC-SHA256 签名）推送任务与整理状态通知 |
 
@@ -113,7 +114,7 @@ cosign verify \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、7 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.3.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、8 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.4.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -127,7 +128,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.14.3.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.3/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.14.4.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.4/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
