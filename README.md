@@ -6,8 +6,8 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.14.4`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.14.4`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
+> 当前发行版本：**`v0.14.5`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.14.5`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
 >
 > 更新日志：[CHANGELOG.md](./CHANGELOG.md)
 
@@ -114,7 +114,7 @@ cosign verify \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、8 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.4.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、8 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.5.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -128,7 +128,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.14.4.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.4/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.14.5.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.5/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
