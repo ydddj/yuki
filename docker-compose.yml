@@ -1,10 +1,10 @@
 # Yuki 通用 Docker Compose 零环境变量极简部署模板
-# 镜像版本：0.14.5（暂存区与回收站自动落盘于 /data/staging 与 /data/trash）
+# 镜像版本：0.14.6（暂存区与回收站自动落盘于 /data/staging 与 /data/trash）
 # 权限说明：入口默认自动修复 /data 属主并永久降权至 10001:10001 零特权运行，无需手工 chown；
 # 仅在显式非 root 运行（如 K8s runAsNonRoot / UID 10001）或设 YUKI_AUTO_CHOWN=false 时需预赋权。
 services:
   yuki:
-    image: ghcr.io/ydddj/yuki:0.14.5
+    image: ghcr.io/ydddj/yuki:0.14.6
     container_name: yuki
     restart: unless-stopped
     security_opt:
