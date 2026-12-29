@@ -4,23 +4,23 @@
     {
       "id": "acoustid-fingerprint",
       "name": "AcoustID 本地音频指纹识别",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "纯 Rust 零外部依赖本地只读音频解码与 Chromaprint 声学指纹识别插件，通过 AcoustID 开放接口（api.acoustid.org）反查 MusicBrainz 录音与专辑元数据候选，专攻无标签、乱码、误标与单曲补全（严守零 GPL/AGPL/LGPL、零直接写库与防 SSRF 边界）。",
       "capabilities": [
         "metadata"
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/acoustid-fingerprint-1.0.0-linux-amd64.tar.gz",
-          "sha256": "cab049b8568133cbdd423973c6f1afae185b0cb4e077218a65352ba38a9489f7",
-          "file": "acoustid-fingerprint-1.0.0-linux-amd64.tar.gz",
-          "size": 2619597
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/acoustid-fingerprint-1.0.1-linux-amd64.tar.gz",
+          "sha256": "c7a127054bf5c0cc0c14e328a0f5be347ec1568935fa463eaa0b58fd5af5c20a",
+          "file": "acoustid-fingerprint-1.0.1-linux-amd64.tar.gz",
+          "size": 2624354
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/acoustid-fingerprint-1.0.0-linux-arm64.tar.gz",
-          "sha256": "9804ebb4848c5e0f65937bff9f696ecb5e5f4a3e70758229ad6bbbdc477f48ae",
-          "file": "acoustid-fingerprint-1.0.0-linux-arm64.tar.gz",
-          "size": 2278271
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/acoustid-fingerprint-1.0.1-linux-arm64.tar.gz",
+          "sha256": "5cb21e1212e6efae457de3accc82555f7f9818d00ad44998aa1db145e044669e",
+          "file": "acoustid-fingerprint-1.0.1-linux-arm64.tar.gz",
+          "size": 2284184
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -28,23 +28,23 @@
     {
       "id": "ai-recommend",
       "name": "AI 曲库推荐与衍生雷达",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "纯基于用户本地曲库的合规 AI 推荐、衍生雷达与歌单生成插件，支持当前曲库/指定歌单/单曲种子一键衍生最多 30 首本地相似曲目，内置 OpenAI 兼容接口与纯本地确定性特征打分兜底，零密钥泄漏且严守文件所有权单点。",
       "capabilities": [
         "ui"
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/ai-recommend-1.1.0-linux-amd64.tar.gz",
-          "sha256": "aa733dfcb1c2267be89e92d0c181f376f99ee3ebb06a8b34219c01fb4b8af7ad",
-          "file": "ai-recommend-1.1.0-linux-amd64.tar.gz",
-          "size": 1620517
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/ai-recommend-1.1.1-linux-amd64.tar.gz",
+          "sha256": "694612c6f5afb2e4a321568e19fddf87008a353573c7b7765f0a75d91ee96001",
+          "file": "ai-recommend-1.1.1-linux-amd64.tar.gz",
+          "size": 1626830
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/ai-recommend-1.1.0-linux-arm64.tar.gz",
-          "sha256": "177b5671b292d5ccafb1d3d9ed6ebdd27742c217bdd6d1f199e5340095beb204",
-          "file": "ai-recommend-1.1.0-linux-arm64.tar.gz",
-          "size": 1496255
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/ai-recommend-1.1.1-linux-arm64.tar.gz",
+          "sha256": "0b34d02e5515751cb6503886bb8de1cd5355b71cc7184bc4d6b4a2289a0a7fc7",
+          "file": "ai-recommend-1.1.1-linux-arm64.tar.gz",
+          "size": 1503997
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -52,23 +52,23 @@
     {
       "id": "cast-dlna",
       "name": "DLNA / UPnP 局域网投屏",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "合规局域网 DLNA / UPnP AVTransport 音频投屏插件，借助 Yuki Core 短时效签名流向局域网音箱、电视与功放推送本地无损音频，零主凭据暴露。",
       "capabilities": [
         "ui"
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/cast-dlna-1.0.0-linux-amd64.tar.gz",
-          "sha256": "58cb8ac979d27765ae5b69a45cbefb9dbb0f675dd70d38cf74a3eaabe20e42be",
-          "file": "cast-dlna-1.0.0-linux-amd64.tar.gz",
-          "size": 1953892
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/cast-dlna-1.0.1-linux-amd64.tar.gz",
+          "sha256": "c59da94ea75ce55d7fb313113d94b015ff5ac32c76cf2542380d78fc03e02b6e",
+          "file": "cast-dlna-1.0.1-linux-amd64.tar.gz",
+          "size": 1958883
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/cast-dlna-1.0.0-linux-arm64.tar.gz",
-          "sha256": "2df2ad1f443acfc49ab99f40d996df08f6d5b00b72f98df03f72bfa0973e1dde",
-          "file": "cast-dlna-1.0.0-linux-arm64.tar.gz",
-          "size": 1813393
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/cast-dlna-1.0.1-linux-arm64.tar.gz",
+          "sha256": "dce316f826e9d2a5e193a3e7d46de223e3cca2530b4721784931e906256c6fa4",
+          "file": "cast-dlna-1.0.1-linux-arm64.tar.gz",
+          "size": 1818053
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -83,13 +83,13 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/local-organizer-1.1.0-linux-amd64.tar.gz",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/local-organizer-1.1.0-linux-amd64.tar.gz",
           "sha256": "2e736c359a4c16446c0eb8249a8c3e6912331d570dec2aa97600c9946659e49a",
           "file": "local-organizer-1.1.0-linux-amd64.tar.gz",
           "size": 871283
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/local-organizer-1.1.0-linux-arm64.tar.gz",
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/local-organizer-1.1.0-linux-arm64.tar.gz",
           "sha256": "e88e2ece6c266a66f2798e4463935bca54109d88983e6e73a0c0eb97dc78e876",
           "file": "local-organizer-1.1.0-linux-arm64.tar.gz",
           "size": 808541
@@ -100,23 +100,23 @@
     {
       "id": "musicbrainz-metadata",
       "name": "MusicBrainz 元数据与封面补全",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "基于 MusicBrainz API v2、Cover Art Archive 与 Apple iTunes Search/Lookup API 开放接口的双源合规元数据、歌手作品集目录、专辑曲目表与高清封面候选查询插件（单源超时自动降级、零商业流媒体源、零商业歌词抓取、零直接写库）。",
       "capabilities": [
         "metadata"
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/musicbrainz-metadata-1.3.0-linux-amd64.tar.gz",
-          "sha256": "6cbec20ed8d13a6ab9314a88cd74b3b65df85ab883a5670f9852bfd719c67972",
-          "file": "musicbrainz-metadata-1.3.0-linux-amd64.tar.gz",
-          "size": 1640256
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/musicbrainz-metadata-1.3.1-linux-amd64.tar.gz",
+          "sha256": "287d7c7bb0dd5d7354e15c61a4fdfc472b313bafdb34c592828cee6c801b7fbb",
+          "file": "musicbrainz-metadata-1.3.1-linux-amd64.tar.gz",
+          "size": 1646435
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/musicbrainz-metadata-1.3.0-linux-arm64.tar.gz",
-          "sha256": "cf25a491ac0a9434607a3d24131a24ecf2f2b774cb628ca896956c67523de245",
-          "file": "musicbrainz-metadata-1.3.0-linux-arm64.tar.gz",
-          "size": 1514123
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/musicbrainz-metadata-1.3.1-linux-arm64.tar.gz",
+          "sha256": "2d210d0c17fbc2bb0f6c2fb8a2ceb9cad94c200e9800ad95be8995e481edf086",
+          "file": "musicbrainz-metadata-1.3.1-linux-arm64.tar.gz",
+          "size": 1522022
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -124,7 +124,7 @@
     {
       "id": "podcast",
       "name": "开放播客订阅（RSS / Atom）",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "合规开放协议播客订阅插件，支持标准 RSS 2.0 / Atom 订阅管理、OPML 2.0 导入导出、定时增量刷新与同源安全音频/封面试听代理，严格遵守防 SSRF、防 XXE 与零曲库物理文件写权限红线。",
       "capabilities": [
         "schedule",
@@ -132,16 +132,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/podcast-1.0.0-linux-amd64.tar.gz",
-          "sha256": "62ce8a81f8b6cd8ac85a4b2c00c8a635c62ab2bb9df8e6c0a015065771698120",
-          "file": "podcast-1.0.0-linux-amd64.tar.gz",
-          "size": 1899696
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/podcast-1.0.1-linux-amd64.tar.gz",
+          "sha256": "2e472bb1ab89020de912d6493dd7370bf4af3e6ce5227e7eaf80e87fed369872",
+          "file": "podcast-1.0.1-linux-amd64.tar.gz",
+          "size": 1909826
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/podcast-1.0.0-linux-arm64.tar.gz",
-          "sha256": "210c23e0ac7def79a84edc2713490152110bad336be698ec0acb73e04857586e",
-          "file": "podcast-1.0.0-linux-arm64.tar.gz",
-          "size": 1763879
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/podcast-1.0.1-linux-arm64.tar.gz",
+          "sha256": "7631dafc5d6b1a8b3f590b8cf01d84ecb56c4d6765e30ba631514b40cbb0a952",
+          "file": "podcast-1.0.1-linux-arm64.tar.gz",
+          "size": 1772699
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -149,7 +149,7 @@
     {
       "id": "radio",
       "name": "公共开源网络电台",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "合规公共开源网络电台插件，对接社区开放目录 radio-browser.info 浏览与检索公开电台，支持自定义公开台站与收藏分组、定时存活探活以及防开放代理的同源流媒体在线试听。",
       "capabilities": [
         "schedule",
@@ -157,16 +157,16 @@
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/radio-1.0.0-linux-amd64.tar.gz",
-          "sha256": "d0e5d5b14214a9793bdcaf81267e81a9029b15e377679dd3b3adad9a7a0793a5",
-          "file": "radio-1.0.0-linux-amd64.tar.gz",
-          "size": 1744797
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/radio-1.0.1-linux-amd64.tar.gz",
+          "sha256": "4ffa4d228e369f2b636c8113cee4bf372761e9e53ea3c7c25da25d41081da364",
+          "file": "radio-1.0.1-linux-amd64.tar.gz",
+          "size": 1751822
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/radio-1.0.0-linux-arm64.tar.gz",
-          "sha256": "a4109bedf50f87b22227ca95527d21d318ce8bfdfff976d98796172adc95c238",
-          "file": "radio-1.0.0-linux-arm64.tar.gz",
-          "size": 1611262
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/radio-1.0.1-linux-arm64.tar.gz",
+          "sha256": "eb1146c74a236b4a6d210c9103ffeacd7f848622506cf8caf2d9b7ddcb7a51f3",
+          "file": "radio-1.0.1-linux-arm64.tar.gz",
+          "size": 1619314
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
@@ -174,23 +174,23 @@
     {
       "id": "webhook-notify",
       "name": "Webhook / RelayHub 事件通知",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "合规事件通知插件，支持通用 JSON Webhook 与 RelayHub 入站载荷，内置干跑测试模式、严格 SSRF 防护与零凭据日志脱敏。",
       "capabilities": [
         "notify"
       ],
       "downloads": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/webhook-notify-1.0.0-linux-amd64.tar.gz",
-          "sha256": "dbd42e9bce6670f85c6c9bd2174c188f2960d16702dda0e4aeccc5b6dac999d7",
-          "file": "webhook-notify-1.0.0-linux-amd64.tar.gz",
-          "size": 1542332
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/webhook-notify-1.0.1-linux-amd64.tar.gz",
+          "sha256": "050a7c1af5649155d644dde08efe3197a7cc61f05b3417f779a18e5763e656c7",
+          "file": "webhook-notify-1.0.1-linux-amd64.tar.gz",
+          "size": 1550054
         },
         "linux-arm64": {
-          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.15/webhook-notify-1.0.0-linux-arm64.tar.gz",
-          "sha256": "3d809d3f8e7e353d68ffb1fa08a38b720a77355c81403a7e9f64cd89c6212e8f",
-          "file": "webhook-notify-1.0.0-linux-arm64.tar.gz",
-          "size": 1422307
+          "url": "https://github.com/ydddj/yuki/releases/download/v0.14.16/webhook-notify-1.0.1-linux-arm64.tar.gz",
+          "sha256": "a53e343de5a228efd2b4347f8e09bbfe771dbb4bab4528331157c894e8603c01",
+          "file": "webhook-notify-1.0.1-linux-arm64.tar.gz",
+          "size": 1427650
         }
       },
       "homepage": "https://github.com/ydddj/yuki"
