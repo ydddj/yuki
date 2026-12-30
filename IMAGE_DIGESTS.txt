@@ -1,3 +1,3 @@
-ghcr.io/ydddj/yuki@sha256:130b81e53fe8736d9e3caa6c1070253d14abc23cad32e2ee97f112ed7d8fa890
-ghcr.io/ydddj/yuki:0.14.18@sha256:130b81e53fe8736d9e3caa6c1070253d14abc23cad32e2ee97f112ed7d8fa890
-ghcr.io/ydddj/yuki:v0.14.18@sha256:130b81e53fe8736d9e3caa6c1070253d14abc23cad32e2ee97f112ed7d8fa890
+ghcr.io/ydddj/yuki@sha256:d640dae7662c15acb5672bda8fbdd9d029d43f2d351c4801abeeb0236e89578e
+ghcr.io/ydddj/yuki:0.14.19@sha256:d640dae7662c15acb5672bda8fbdd9d029d43f2d351c4801abeeb0236e89578e
+ghcr.io/ydddj/yuki:v0.14.19@sha256:d640dae7662c15acb5672bda8fbdd9d029d43f2d351c4801abeeb0236e89578e
