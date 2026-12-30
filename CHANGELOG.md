@@ -2,6 +2,12 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.14.18] - 2026-12-30
+
+### 新增与优化
+- **纯本地真假无损频谱截止验真（零 FFmpeg / 零 GPL/AGPL）**：在 `yuki-core` 引入纯 Rust 轻量无损解码（`symphonia` MPL-2.0 仅启用 `flac`/`alac`/`pcm`/`wav`/`aiff`/`isomp4`）与内置确定性 Hann 窗 radix-2 FFT 频谱分析，全程 `O_NOFOLLOW` 安全只读且在 `spawn_blocking` 有界抽样执行（多段内部采样、严格限制解码帧数与单曲耗时预算），准确识别 ~16 kHz / ~18–20 kHz 典型有损升频砖墙截断，对纯人声/轻柔古典等天然低高频曲目保守判为 `inconclusive` 严控误杀。通过数据库迁移 `v32` 在 `file_asset` 层持久化频谱验真缓存（绑定 `size_bytes + mtime_ns + content_hash` 签名，洗版换轨后自动失效）。全面打通三大闭环：曲目详情单曲点测/重测（`POST /api/library/recordings/{id}/spectral-check`）与假无损快捷换源洗版、曲库健康页纯 SQLite 秒开汇总与有界后台抽检任务（`library.spectral_audit` / `POST /api/library/health/spectral-audit/async`），以及直连 Inbox 2.0 `AudioQualityScorer` 15 分真伪健康度槽位与疑似假无损硬拦截（严禁覆盖真无损）。
+- **播放栏音频信号链路透视（Signal Path）与响度归一化**：扩展扫描与导入读取器只读提取并缓存 `ReplayGain`（Vorbis/ID3v2 TXXX/MP4）、`R128`（Q7.8）与 Apple `iTunNORM` SoundCheck 响度标签（严格只读绝不写回音频文件，非法/NaN/极值安全忽略；存量未重扫资产首次请求链路元数据 `GET /api/recordings/{id}/signal-path` 时按需只读回填）。底部迷你播放栏与全屏播放页音质徽章支持点击弹出纯 DOM 音频信号链路浮层（源文件规格 → 频谱真伪 → 响度归一化 → 播放输出，完美适配三主题与严格 CSP）。播控菜单与链路浮层内置极简一键「响度均衡」开关（按 `user_id` 隔离持久化至 `/api/me/preferences`，零新增全局系统设置项），前端基于 Web Audio API `GainNode` 实施峰值防削波增益调节（限幅 `[-18 dB, +12 dB]`，无标签或受限时自动原样直通）。
+
 ## [0.14.17] - 2026-12-30
 
 ### 新增与优化
