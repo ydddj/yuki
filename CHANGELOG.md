@@ -2,6 +2,16 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.14.21] - 2026-12-30
+
+### 新增与优化
+- **原生动态智能歌单（Smart Playlists）**：新增 SQLite 迁移 `v33`（`playlists.kind = 'manual' | 'smart'` + `smart_rules_json`），内置类型安全的 JSON 白名单规则 DSL 与参数化 SQL 编译器（零任意 SQL 拼接），完整支持 `all`/`any` 组合与 `filepath`、`top_dir`、`starred`、`play_count`、`last_played_days`、`never_played`、`added_days`、`is_lossless`、`format`、`genre`、`artist`、`year`、`title`、`album`、`rating` 实时条件筛选、多维排序与 5000 首安全上限，个人收藏/播放/评分信号严格按 `(user_id, recording_id)` 隔离；前端提供纯 DOM 零 `innerHTML` 可视化规则编辑器、4 组开箱快捷预设（最近入库无损 / 从未聆听 / 按顶层目录 / 高播收藏）与 `POST /api/playlists/smart/preview` 实时命中数预览，自动禁止手动增删曲目与去重并完整保留编辑规则、导出 `.m3u8` 与 OpenSubsonic（`/rest/getPlaylists`、`/rest/getPlaylist`）实时输出。
+- **零侵入只读导入 `.nsp`（Navidrome 智能歌单）与 `.m3u`/`.m3u8`**：新增 `GET /api/playlists/import/scan` 与 `POST /api/playlists/import`，支持只读扫描 `/music` 下安全路径及 WebUI 文本/文件上传（2 MiB 限制、全链路 `O_NOFOLLOW` 零符号链接穿越），绝不修改或回写用户源文件；`.nsp` 自动映射为 Yuki 原生智能歌单并对不支持字段给出清晰中文告警提示，`.m3u`/`.m3u8` 兼容 UTF-8 BOM、`/` 与 `\` 分隔符及纯 Rust NFC/NFD 归一化并严格拦截 `..`/绝对路径/外链 URL，精准关联曲库活跃本地 `recording_id`。
+- **曲库顶层目录视图与整理/Inbox 顶层目录兼容**：新增 `GET /api/library/top-dirs` 与 `top_dir` 精确筛选（`/api/tracks`、`/api/library/recordings`、`/api/library/tracks`），全部歌曲页仅在存在多于 1 个顶层目录时按需展示紧凑顶层目录筛选下拉框（单目录自动隐藏，零设置项膨胀）；整理引擎模板支持 `{top_dir}` / `[{top_dir}/]` 占位符与 `preserve_top_dir` 选项，Inbox 支持保留嵌套顶层目录分类，默认模板与飞牛 `trim.music` 100% 向后兼容。
+- **中立插件 `source.resolve` 沙箱暂存音频交接契约（`staged_file`）**：在 `docs/PLUGIN_CONTRACT_v0.3.md` 与插件宿主新增完全中立的 `staged_file` 可选返回字段（严格锁定于 `<data_dir>/plugin-data/<resolver_plugin_id>/staged/<staged_file>`，`O_NOFOLLOW` 逐段校验普通文件与大小上限，消费时优先于 `download_url`，流式复制到 Core `/staging/<job_id>/` 后无条件删除插件暂存文件，100% 复用既有魔数探测、身份防错、ALAC→FLAC 比特无损转换、频谱验真与原子入库链路；在线试听支持只读 `Range` 流式输出并在会话过期/驱逐时自动回收）。
+- **常驻插件（`autostart`）冷启动/自愈重启与改配自动非敏感配置水合**：修复容器重启或崩溃自愈拉起 `autostart: true` 守护插件后内存态配置为空的盲区；宿主在守护进程首次预热就绪、崩溃自愈重启以及管理端保存插件配置后，统一通过零密钥 `health` 派发 RPC（严禁通过环境变量注入，仅传递剥离密钥后的持久化非敏感 `config` 且 `secrets` 为空对象 `{}`）异步水合配置，具备短超时与世代取消保护，水合失败仅记录脱敏告警而不误杀守护进程或回滚已保存配置。
+- **收口 3 项历史细项**：`alac_to_flac` 对 `stz2`-only ALAC 与 `mdhd timescale != sample_rate` 实施保守 fail-closed 拒绝与单测覆盖；`scripts/check-release-hardening.py` 静态门禁补齐 `PGID` 先于 root `HEALTHCHECK` 快路径强校验；统一 `README.md`、`dist-public/README.md` 与 `dist-public/docker-compose.fnos.yml` 中关于内置 `/inbox` 单目录非递归授权的说明口径。
+
 ## [0.14.20] - 2026-12-30
 
 ### 新增与优化
