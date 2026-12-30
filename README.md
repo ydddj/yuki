@@ -6,8 +6,8 @@
 
 纯本地音乐库管理中枢与 MV 管理工具（单二进制服务端 + 内置 WebUI + 进程外零密钥插件宿主）。
 
-> 当前发行版本：**`v0.14.19`**  
-> 容器镜像：`ghcr.io/ydddj/yuki:0.14.19`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
+> 当前发行版本：**`v0.14.20`**  
+> 容器镜像：`ghcr.io/ydddj/yuki:0.14.20`（支持 `linux/amd64` 与 `linux/arm64`，非 root `10001:10001`）
 >
 > 更新日志：[CHANGELOG.md](./CHANGELOG.md)
 
@@ -47,9 +47,9 @@ mkdir -p /vol1/1000/docker/yuki/data
 docker compose -f docker-compose.fnos.yml up -d
 ```
 
-> **何时需要手动预赋权**：仅当你显式以非 root 启动容器（如 `user: "10001:10001"` / Kubernetes `runAsNonRoot: true`）或显式设置 `YUKI_AUTO_CHOWN=false` 关闭自动修复时，才需提前在宿主机执行 `chown -R 10001:10001 <data_dir> && chmod 0700 <data_dir>`。
+> **何时需要手动预赋权**：仅当你显式以非 root 启动容器（如 `user: "<uid>:<gid>"` / Kubernetes `runAsNonRoot: true`）或显式设置 `YUKI_AUTO_CHOWN=false` 关闭自动修复时，才需提前在宿主机执行 `chown -R 10001:10001 <data_dir> && chmod 0700 <data_dir>`（若已通过 `PUID`/`PGID` 或 `user:` 指定自定义 UID/GID，请改为对应的 `chown -R <PUID>:<PGID> <data_dir> && chmod 0700 <data_dir>`）。若采用 `user: "<非10001 UID>:<GID>"` 非 root 启动且未显式挂载 `/inbox` 卷，请按需挂载归属该 UID 的宿主机 `/inbox` 目录或设置 `YUKI_INBOX_DIR=/data/inbox`。
 >
-> **音乐库权限提示**：确认音乐库 `/vol1/1000/Music` 与可选 MV 目录 `/vol1/1000/MV` 允许 UID/GID `10001` 读取（如需整理落盘、原位标签修复或洗版换轨，则需具备写权限；只读试跑阶段可先挂载 `:ro`）。如通过 HTTPS 反向代理访问，可按需添加环境变量 `YUKI_COOKIE_SECURE=true`。
+> **音乐库权限提示（可选 `PUID` / `PGID`）**：容器默认以非 root `10001:10001` 运行；若宿主机音乐库、`/inbox` 或 `/mv` 目录仅允许宿主机主账号（例如飞牛 NAS 常见 `1000:1001` 的 `0700` 目录）读写，可按需在容器环境变量中显式设置 `PUID=1000` 与 `PGID=1001`（入口严格 fail-closed 校验正整数，硬拒绝 `0` / `65535` / 超限值，自动以 `setpriv --clear-groups --no-new-privs` 永久降权运行；`YUKI_AUTO_CHOWN` 仅调整 `/data` 与未挂载外部卷时的容器内置空 `/inbox` 目录本身属主，**绝不触碰任何显式挂载的宿主机 `/inbox`、`/music` 或 `/mv` 卷**；未设置时保持默认 `10001:10001`）。只读试跑阶段可先挂载 `:ro`。如通过 HTTPS 反向代理访问，可按需添加环境变量 `YUKI_COOKIE_SECURE=true`。
 
 ---
 
@@ -114,7 +114,7 @@ cosign verify \
 
 ### 2. 校验 Release 扁平附件与分发包 SHA-256
 
-GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、8 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.19.tar.gz`）。
+GitHub Release 页面发布的扁平附件与 `SHA256SUMS` 保持 1:1 一一对应（包含 `catalog.json`、`cosign.pub`、`docker-compose.yml`、`docker-compose.fnos.yml`、`IMAGE_DIGESTS.txt`、8 个官方插件 `.tar.gz` 以及完整分发归档 `yuki-dist-v0.14.20.tar.gz`）。
 
 将 Release 附件下载到同一目录后运行：
 
@@ -128,7 +128,7 @@ sha256sum -c SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-若下载并解压了完整分发包 `yuki-dist-v0.14.19.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.19/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
+若下载并解压了完整分发包 `yuki-dist-v0.14.20.tar.gz`，亦可进入解压后的 `yuki-dist-v0.14.20/` 目录执行 `sha256sum -c SHA256SUMS` 校验目录内全部文件与 `plugins/*.tar.gz`。
 
 ---
 
