@@ -2,6 +2,13 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.14.24] - 2026-12-31
+
+### 新增与优化
+- **批量元数据补全局部冷却治理与命中率优化（含官方 `musicbrainz-metadata v1.3.2`）**：官方 `musicbrainz-metadata` 插件升级至 `v1.3.2`，通过 `YUKI_PLUGIN_DATA_DIR` 下原子锁保护的共享速率状态严格遵守 MusicBrainz WS/2 1 req/s 礼貌节流，并在收到 `HTTP 503/429` 时解析 `Retry-After` 执行有界退避（5–30 秒）且退避期内直通辅助源降级，消除多曲并发连环 503；Core 侧扩展占位符专辑目录识别与单字母 ASCII 索引目录跳过（绝不误伤单字中文歌手目录），修复标准「歌手/专辑占位目录/曲目」场景下路径线索漏提导致的 74 分卡死问题（同时完整保留 75 分安全门槛、时长差 >25s 扣 16 分与版本冲突扣 32 分防误配护栏）；校准健康降级子源免触发局部冷却误判，并在任务详情汇总透出 `cooldown_plugins` 与每条低置信候选项的明确扣分原因（`penalties`）。
+- **可选外部 FFmpeg 弱网省流 AAC 播放（零 GPL/LGPL 核心镜像）**：Yuki 官方容器镜像与 Core 二进制保持 100% 零 FFmpeg 与零 GPL/LGPL 依赖；支持通过可选环境变量 `YUKI_FFMPEG_PATH` 或宿主 `PATH` 挂载外部 `ffmpeg` 并在启动期执行有界零 Shell 安全探测（核验可用 `aac` 编码器，向 `/api/health` 与认证后 `/api/auth/status` 仅返回纯布尔 `audio_transcode_aac`，绝不泄露宿主机路径或版本）；`GET`/`HEAD /api/recordings/{id}/stream?format=aac` 与 `POST /api/recordings/{id}/stream/prewarm` 提供并发单飞、最大 2 并发、60 秒超时、256 MiB 有界原子缓存（`<data_dir>/cache/aac-stream`，绝不修改 `/music` 原文件）与完整 `200`/`206`/`416` Range 支持，无外部 FFmpeg 时严格 fail-closed 返回 `503 transcode_unavailable` 且前端平滑回落直出原曲；前端引入无设置项的实时缓冲速率监测（2 秒窗），弱网卡顿时自动原位切换 `128k AAC`（单曲至多一次、会话级轻提示与「省流 AAC」标识）并防抖预热下一曲，网络恢复或退出登录后自动复位。
+- **移动端/息屏单 `<audio>` 复用与非抢占式音频焦点**：全移动端触屏设备及页面处于隐藏/息屏后台态时强制单 `<audio>` 节点复用并禁用双节点预载与交叉淡化（桌面端前台无损交叉淡化保持不变），彻底消除锁屏切歌无声或中断；移除激进的定时自动回抢焦点重试并保持 `navigator.audioSession` 只读观测，接听电话或语音播放等外部焦点打断时立即礼让暂停，同时隔离自然播完切歌与换源过渡事件防止误判。
+
 ## [0.14.23] - 2026-12-31
 
 ### 新增与优化
