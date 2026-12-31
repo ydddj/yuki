@@ -1,14 +1,14 @@
-e0be846441e281ef160ff4a1b90920f9a4ed04e06240721d759bfca069571c5e  IMAGE_DIGESTS.txt
+cc64ef700c91f46ce71210f15d6851172b0ceab4a16ba91d7a70f1e894e1e6aa  IMAGE_DIGESTS.txt
 c7a127054bf5c0cc0c14e328a0f5be347ec1568935fa463eaa0b58fd5af5c20a  acoustid-fingerprint-1.0.1-linux-amd64.tar.gz
 5cb21e1212e6efae457de3accc82555f7f9818d00ad44998aa1db145e044669e  acoustid-fingerprint-1.0.1-linux-arm64.tar.gz
 694612c6f5afb2e4a321568e19fddf87008a353573c7b7765f0a75d91ee96001  ai-recommend-1.1.1-linux-amd64.tar.gz
 0b34d02e5515751cb6503886bb8de1cd5355b71cc7184bc4d6b4a2289a0a7fc7  ai-recommend-1.1.1-linux-arm64.tar.gz
 c59da94ea75ce55d7fb313113d94b015ff5ac32c76cf2542380d78fc03e02b6e  cast-dlna-1.0.1-linux-amd64.tar.gz
 dce316f826e9d2a5e193a3e7d46de223e3cca2530b4721784931e906256c6fa4  cast-dlna-1.0.1-linux-arm64.tar.gz
-3363dfcb584fc4f714bacc1fad7ab5800dd73d1855e14fcf4acaa15d1737feb6  catalog.json
+266d46874680d7ee32a4f5d0c3e36ee4fd6e655a7ecf34df18feb992a791a7ff  catalog.json
 fbca549ac7ee8f637a4c13ede356974e350b0e856d1be1235efbb10949af52b0  cosign.pub
-d6239893e6dc7ec4c364fef79fd9b379cbdd49c989430a53dbeb0dd65e9b2f1e  docker-compose.fnos.yml
-55263db5d292287da20c4637999c148da9d850b6110e67afa230b20cc2be5407  docker-compose.yml
+7cc6bb9a6eb2f2b7231d67eee13778dc583c44432486fd2701910211c3f41aad  docker-compose.fnos.yml
+c9714af357b2c81ed3773f49ead12c5eb8fe83f49530dee58a16b9cb173da3d1  docker-compose.yml
 b42287298fc1e9cc476b7002e5082cf0f5672d07720ca769d71d7db4c060c8c7  local-organizer-1.1.1-linux-amd64.tar.gz
 154d3814109860510cdfe9683920892494580da143a7d47fafafb4045fac0f4b  local-organizer-1.1.1-linux-arm64.tar.gz
 0450d416b3bf598088f322536e5d055336b2e1ce0c3a5b18f55ba7ecd14c1cc4  musicbrainz-metadata-1.3.2-linux-amd64.tar.gz
@@ -19,4 +19,4 @@ b42287298fc1e9cc476b7002e5082cf0f5672d07720ca769d71d7db4c060c8c7  local-organize
 eb1146c74a236b4a6d210c9103ffeacd7f848622506cf8caf2d9b7ddcb7a51f3  radio-1.0.1-linux-arm64.tar.gz
 050a7c1af5649155d644dde08efe3197a7cc61f05b3417f779a18e5763e656c7  webhook-notify-1.0.1-linux-amd64.tar.gz
 a53e343de5a228efd2b4347f8e09bbfe771dbb4bab4528331157c894e8603c01  webhook-notify-1.0.1-linux-arm64.tar.gz
-4bb18bee657a3f0405c6aefad295ea228fc04f2638618edaac676ec22a7d1fef  yuki-dist-v0.14.26.tar.gz
+1bc66e55f375f22a755be171621c3f8b7b7bd7a84da06dbcd3538689ae771bd1  yuki-dist-v0.14.27.tar.gz
