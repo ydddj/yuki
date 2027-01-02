@@ -2,6 +2,15 @@
 
 本文档记录 Yuki 纯本地音乐库管理中枢各正式版本面向用户的核心变更，遵循 Keep a Changelog 风格与语义化版本规范。
 
+## [0.15.1] - 2027-01-02
+
+### 新增与优化
+- **有序多值流派（`genres`）与独立语种（`language`）全栈底座升级（DB Schema `v35 → v36`）**：
+  - 新增有序多值流派关系表（16 项标准简体流派、单曲 1~3 个、`position=0` 为主流派并兼容 `recording.genre` 投影）与 9 项标准简体独立语种字段；支持 FLAC 多帧 `GENRE` / ID3v2.4 多值 `TCON` / MP4 多值流派与 `LANGUAGE` / `TLAN`（ISO 639-3 无损双向映射，歧义 `zho`/`chi`/`zh` 不误判为国语）读写，并接入 `manual_locked_fields`（v36 迁移历史数据不自动加锁，编辑无关字段时无损保留历史非标准/超长流派与原物理标签）。
+  - WebUI 新增「语种 × 流派」交叉筛选、单流派聚合与多值编辑器；原生智能歌单新增 `genre` 多值精确规则（包含任一/包含全部/为空）与 `language` 条件；OpenSubsonic 同步升级 `getGenres`、`getSong`（`genres` 多值数组）、`getSongsByGenre` 与 `getRandomSongs`；内置 MCP 五接口同步支持 `genres`/`language`；扫描、待整理区（Inbox）与元数据刮削管道接入统一词表防回潮。
+- **WebUI 外部 Bot 与 MCP 快捷接入引导**：
+  - 外部 Bot 管理卡片与一次性令牌弹窗新增常见 MCP 客户端接入模板与一键复制引导，含明文令牌的复制严格仅走 Clipboard API，零 DOM 回退泄露。
+
 ## [0.15.0] - 2027-01-01
 
 ### 新增与优化
